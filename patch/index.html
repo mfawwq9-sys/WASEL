@@ -265,6 +265,69 @@ body.dark .ob .terms a{color:#00a884}
 .step{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:14.5px;color:var(--ink);line-height:1.7}
 .step .n{width:26px;height:26px;border-radius:50%;background:#d9fdd3;color:#008069;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
 body.dark .step .n{background:#103529;color:#00a884}
+
+/* ===== واصل v4.3 — مطابقة تصميم المراسلة الداكن ===== */
+body.dark{--bg:#0b141a;--panel:#111b21;--navbg:#0b141a;--searchbg:#1f2c34;--soft:#1f2c34;--line:#1c2a32;--navpill:#0d3b2e}
+.topbar{background:var(--bg);color:var(--ink);padding:14px 16px 8px;box-shadow:none;border:0}
+.topbar .title{font-size:24px;font-weight:800}
+.topbar .iconbtn{color:var(--ink)}
+.bottomnav{background:var(--navbg);border-top:1px solid #16222a;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.bnav{font-size:12.5px;color:#aebac1}
+.bnav .ic{width:64px;height:32px;border-radius:17px}
+.bnav.on{color:#fff}.bnav.on .ic{background:var(--navpill);color:#fff}
+.bnav .bdg{background:#25d366;color:#0b141a;border-color:var(--navbg);min-width:22px}
+.fab{background:#25d366;color:#0b141a;border-radius:17px;width:58px;height:58px;bottom:96px}
+.fab svg{fill:#0b141a;width:27px;height:27px}
+.fab2{bottom:166px;width:48px;height:48px;background:#1f2c34;border-radius:15px}
+.fab2 svg{fill:#aebac1;width:22px;height:22px}
+.searchbar{padding:6px 14px 2px}
+.searchbar .sbox{border-radius:28px;padding:0 16px;min-height:48px}
+.searchbar input{font-size:16px}
+.chips{padding:10px 14px 8px}
+.chip{background:transparent;border:1px solid #2a3942;color:#aebac1;border-radius:18px;padding:6px 15px;font-size:14px}
+.chip.on{background:#0d3b2e;color:#25d366;border-color:transparent;font-weight:700}
+.row{padding:11px 16px}
+.row .av{width:54px;height:54px}
+.row .name{font-size:17.5px}
+.row .time.unread{color:#25d366;font-weight:700}
+.unreadb{background:#25d366;color:#0b141a;font-weight:800;min-width:22px;height:22px;border-radius:11px}
+.menu{background:#233138;border-radius:14px;min-width:250px;top:56px;inset-inline-end:10px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+body:not(.dark) .menu{background:#fff}
+.menu div{padding:14px 20px;font-size:16.5px}
+.secTitle{font-size:20px;font-weight:800;padding:16px 16px 8px;color:var(--ink)}
+.statusPlus{position:absolute;bottom:-2px;inset-inline-end:-2px;width:22px;height:22px;border-radius:50%;background:#25d366;color:#0b141a;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--bg)}
+.avWrap{position:relative;flex:none}
+.avSq{width:54px;height:54px;border-radius:16px;background:#2a3942;color:#aebac1;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.avSq svg{width:30px;height:30px;fill:currentColor}
+.chanAv{background:#008069;color:#fff}
+.callActs{display:flex;gap:22px;padding:14px 18px 6px;overflow-x:auto}
+.callAct{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;flex:none}
+.callAct .circ{width:58px;height:58px;border-radius:50%;background:#1f2c34;color:#e9edef;display:flex;align-items:center;justify-content:center}
+body:not(.dark) .callAct .circ{background:#f0f2f5;color:#54656f}
+.callAct svg{width:26px;height:26px;fill:currentColor}
+.callPhone{color:#aebac1;display:flex}.callPhone svg{width:24px;height:24px;fill:currentColor}
+.setHero{position:relative;text-align:center;padding:54px 20px 18px;overflow:hidden;background:radial-gradient(circle at 18% 22%,rgba(37,211,102,.14) 0 2px,transparent 3px),radial-gradient(circle at 82% 16%,rgba(37,211,102,.12) 0 2px,transparent 3px),radial-gradient(circle at 68% 38%,rgba(233,237,239,.10) 0 1.6px,transparent 2.6px),radial-gradient(circle at 28% 44%,rgba(233,237,239,.09) 0 1.6px,transparent 2.6px),linear-gradient(180deg,#12242c,var(--bg));background-size:74px 74px,96px 96px,58px 58px,66px 66px,100% 100%}
+.setHero .av{width:124px;height:124px;font-size:48px;margin:0 auto;border:3px solid rgba(255,255,255,.08)}
+.setHero .bubble{display:inline-block;background:#1f2c34;color:#aebac1;border-radius:16px;padding:7px 16px;font-size:13.5px;margin-bottom:-14px;position:relative;z-index:2}
+.setHero h2{font-size:25px;margin:14px 0 4px;color:var(--ink)}
+.setHero .handle{color:var(--muted);font-size:15px;direction:ltr}
+.setHero .linked{color:#25d366;font-size:13.5px;margin-top:8px}
+.setItem{display:flex;align-items:center;gap:18px;padding:15px 20px;cursor:pointer}
+.setItem:active{background:rgba(134,150,160,.12)}
+.setItem .sic{color:#aebac1;display:flex;flex:none}.setItem .sic svg{width:25px;height:25px;fill:currentColor}
+.setItem .t{font-size:17px;color:var(--ink)}
+.setItem .s{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.6}
+.setTop{position:absolute;top:12px;inset-inline:14px;display:flex;justify-content:space-between;z-index:3;color:#e9edef}
+.setTop .grp{display:flex;gap:6px}
+
+/* welcome v4.3 */
+.welcomeArt{width:min(88vw,340px);margin:26px auto 6px;display:block}
+.ob h1.wel{color:var(--ink);font-size:27px;font-weight:500;margin:18px 0 14px}
+.ob .lead a{color:#1b9bd8}
+.langRow{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-size:16px;margin:26px 0 8px;cursor:pointer;background:none;border:0;font-family:inherit}
+.langRow svg{width:22px;height:22px;fill:var(--muted)}
+.ob .btn.wide{width:min(88vw,340px);padding:15px 0;border-radius:26px;font-size:16.5px;background:#25d366;color:#0b141a;font-weight:600;box-shadow:none}
+.themeSeg{display:flex;gap:8px}
 </style>
 </head>
 <body>
@@ -305,6 +368,23 @@ send:'<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21 23
 stop:'<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>',
 back:'<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>',
 mail:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>',
+key:'<svg viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 7 16.65V22h4v-4h4v-4h4l1.35-1.35A6 6 0 0 0 12.65 10zM7 8a2 2 0 1 1 2 2 2 2 0 0 1-2-2z"/></svg>',
+lock:'<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z"/></svg>',
+list:'<svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z"/></svg>',
+palette:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.6-1.4-.3-.4-.4-.8-.4-1.2 0-1 .8-1.9 1.9-1.9H17a5 5 0 0 0 5-5c0-4.4-4.5-6.5-10-6.5zM6.5 12A1.5 1.5 0 1 1 8 10.5 1.5 1.5 0 0 1 6.5 12zm3-4A1.5 1.5 0 1 1 11 6.5 1.5 1.5 0 0 1 9.5 8zm5 0A1.5 1.5 0 1 1 16 6.5 1.5 1.5 0 0 1 14.5 8zm3 4A1.5 1.5 0 1 1 19 10.5 1.5 1.5 0 0 1 17.5 12z"/></svg>',
+bell:'<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 0 0-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg>',
+storage:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7v3l5-4-5-4z"/></svg>',
+access:'<svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 1 1 2 2 2 2 0 0 1-2-2zm9 5H3v2h6v5H6v8h2v-6h2v6h2v-8h3V9h6z" transform="translate(0,-1)"/></svg>',
+globe:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm7 6h-3a15.6 15.6 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4zm.7 2h3a15.6 15.6 0 0 0 1.3 3.3A8 8 0 0 1 5 16zm3-8H5a8 8 0 0 1 4.3-3.3A15.6 15.6 0 0 0 8 8zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.5 14.5 0 0 1 0-4h4.6a14.5 14.5 0 0 1 0 4zm.4 5.3A15.6 15.6 0 0 0 16 16h3a8 8 0 0 1-4.3 3.3zM16.4 14a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4z"/></svg>',
+help:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 17h-2v-2h2zm2.1-7.7c-.6.5-1.1.9-1.1 1.7h-2v-.5c0-1.3.7-2 1.4-2.6.5-.4.9-.8.9-1.4a1.6 1.6 0 0 0-3.2 0H9a3.6 3.6 0 0 1 7.2 0c0 1.3-.6 2.1-1.1 2.8z"/></svg>',
+invite:'<svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a4 4 0 1 0-.6-7.95A6 6 0 0 1 8 11zm8 2c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4zM19 8h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>',
+update:'<svg viewBox="0 0 24 24"><path d="M17 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-5 18a1.3 1.3 0 1 1 1.3-1.3A1.3 1.3 0 0 1 12 20zm5-4H7V4h10z"/></svg>',
+edit:'<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>',
+qr:'<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3zm-5-5h3v3h-3z"/></svg>',
+cal:'<svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM5 8V6h14v2z"/></svg>',
+dial:'<svg viewBox="0 0 24 24"><path d="M6 3h3v3H6zm6 0h3v3h-3zm6 0h3v3h-3zM6 9h3v3H6zm6 0h3v3h-3zm6 0h3v3h-3zM6 15h3v3H6zm6 0h3v3h-3zm6 0h3v3h-3z"/></svg>',
+mega:'<svg viewBox="0 0 24 24"><path d="M18 11v2h4v-2zM4 9v6h4l5 4V5L8 9zm11.5 3a4.5 4.5 0 0 0-1-2.8v5.6a4.5 4.5 0 0 0 1-2.8zM18 5.2v2.1a7 7 0 0 1 0 9.4v2.1a9 9 0 0 0 0-13.6z"/></svg>',
+newchat2:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-9 9H9V9H7v2H5v2h2v2h2v-2h2zm6 0h-2V9h-2v2h-2v2h2v2h2v-2h2z" transform="scale(.95) translate(.6,.6)"/></svg>',
 newchat:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 11H7V9H5v2H3v2h2v2h2v-2h2zm6 0h-2V9h-2v2h-2v2h2v2h2v-2h2z" transform="translate(0,0)"/></svg>'};
 function ic(n){return ICONS[n]||'';}
 
@@ -328,7 +408,7 @@ function seedState(){
     verified:false, phone:'', email:'', emailVerified:false, profile:{name:'',about:'أهلاً! أنا أستخدم واصل',photo:''},
     firebase:{apiKey:'',projectId:'',appId:'',lastTest:''},
     privacy:{lastSeen:'all',photo:'all',about:'all',readReceipts:true},
-    settings:{theme:'light',wallpaper:1,fontSize:15.5,sound:true,vibrate:true,enterSend:true,notifySound:'notify',ringSound:'call_ring'},
+    settings:{theme:'dark',wallpaper:1,fontSize:15.5,sound:true,vibrate:true,enterSend:true,notifySound:'notify',ringSound:'call_ring'},
     blocked:[], blockedUids:[],
     chats:[], cloudStatuses:[], remoteUsers:[], callLog:[]
   };
@@ -357,7 +437,7 @@ if(!S.firebase.appId)S.firebase.appId=FB_DEFAULT.appId;
 if(!S.auth)S.auth={uid:'',idToken:'',refreshToken:'',exp:0};
 if(!S.remoteUsers)S.remoteUsers=[];
 if(!S.cloudStatuses)S.cloudStatuses=[];
-if(!S.settings)S.settings={theme:'light',wallpaper:1,fontSize:15.5,sound:true,vibrate:true,enterSend:true};
+if(!S.settings)S.settings={theme:'dark',wallpaper:1,fontSize:15.5,sound:true,vibrate:true,enterSend:true};
 if(!S.profile.photo)S.profile.photo='';
 if(!S.blockedUids)S.blockedUids=[];
 S.fbState=''; S.fbMsg='';
@@ -366,9 +446,10 @@ S.chats=(S.chats||[]).filter(function(c){return c&&c.remote;});
 delete S.statuses; delete S.contacts; delete S.calls; delete S.autoReply;
 if(!S.callLog)S.callLog=[];
 if(S.myStatus&&(!S.myStatus.expires||S.myStatus.expires<Date.now()))delete S.myStatus;
+if(!S.settings.darkV3){S.settings.theme='dark';S.settings.darkV3=1;}
 save();
 function applySettings(){
-  document.body.className=S.settings.theme==='dark'?'dark':'';
+  var th=S.settings.theme; if(th==='auto')th=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; document.body.className=th==='dark'?'dark':'';
   document.documentElement.style.setProperty('--msgfs',S.settings.fontSize+'px');
 }
 applySettings();
@@ -389,11 +470,12 @@ function totalUnread(){return S.chats.reduce(function(a,c){return a+(c.unread||0
 var obPhone='';
 function scrWelcome(){
   return '<div class="screen on"><div class="ob">'
-  +'<div class="oblogo">و</div><h1>مرحباً بك في واصل</h1>'
-  +'<p class="lead">اقرأ <a href="#" onclick="return false">سياسة الخصوصية</a> الخاصة بنا. اضغط «المتابعة والموافقة» لقبول <a href="#" onclick="return false">شروط الاستخدام</a>.</p>'
+  +'<svg class="welcomeArt" viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم ترحيبي"><circle cx="170" cy="118" r="104" fill="#d9fdd3" opacity=".65"/><circle cx="58" cy="52" r="26" fill="#25d366"/><path d="M46 52h24M58 40c8 8 8 16 0 24M58 40c-8 8-8 16 0 24" stroke="#fff" stroke-width="3" fill="none"/><path d="M282 38c10-12 30-2 28 12-2 15-18 24-28 32-10-8-26-17-28-32-2-14 18-24 28-12z" fill="#25d366"/><rect x="128" y="34" width="86" height="168" rx="16" fill="#0b3d36"/><rect x="138" y="52" width="66" height="122" rx="8" fill="#e7f6ec"/><circle cx="171" cy="188" r="5" fill="#25d366"/><path d="M148 74h46M148 90h34" stroke="#9fd8b4" stroke-width="7" stroke-linecap="round"/><path d="M196 112h-40a8 8 0 0 1-8-8v-6h56v6a8 8 0 0 1-8 8z" fill="#25d366" transform="translate(0,18)"/><circle cx="160" cy="124" r="3.4" fill="#fff"/><circle cx="171" cy="124" r="3.4" fill="#fff"/><circle cx="182" cy="124" r="3.4" fill="#fff"/><path d="M78 118a34 34 0 0 1 34-34h18v44H96l-18 16z" fill="#128c7e"/><circle cx="96" cy="106" r="4" fill="#fff"/><circle cx="108" cy="106" r="4" fill="#fff"/><circle cx="120" cy="106" r="4" fill="#fff"/><path d="M252 132a30 30 0 0 0-30-30h-14v40h26l18 14z" fill="#25d366"/><path d="M228 116l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(238,176)"><rect x="-16" y="-4" width="32" height="28" rx="6" fill="#008069"/><path d="M-9-4v-6a9 9 0 0 1 18 0v6" stroke="#008069" stroke-width="6" fill="none"/><circle cx="0" cy="9" r="4" fill="#fff"/></g><path d="M52 196c14-16 42-4 40 14-2 20-24 30-40 40-16-10-38-20-40-40-2-18 26-30 40-14z" fill="#d9fdd3" transform="scale(.72) translate(18,72)"/><text x="170" y="160" text-anchor="middle" font-size="30" font-weight="800" fill="#5b1226">و</text></svg>'
+  +'<h1 class="wel">أهلاً بك في واصل</h1>'
+  +'<p class="lead">اقرأ <a href="#" onclick="return false">سياسة الخصوصية</a> الخاصة بنا. اضغط «الموافقة والمتابعة» لقبول <a href="#" onclick="return false">شروط الخدمة</a>.</p>'
+  +'<button class="langRow" onclick="toast(\'لغة التطبيق: العربية\')">'+ic('globe')+' العربية <span style="color:var(--muted)">▾</span></button>'
   +'<div class="spacer"></div>'
-  +'<button class="btn" onclick="go(\'phone\')">المتابعة والموافقة</button>'
-  +'<p class="terms">رسائل وصور وصوت ومجموعات وحالات ومكالمات — مع أهلك وأصحابك، بسرعة وبساطة.</p>'
+  +'<button class="btn wide" onclick="go(\'phone\')">الموافقة والمتابعة</button>'
   +'</div></div>';
 }
 function scrPhone(){
@@ -617,29 +699,40 @@ function ticksHtml(m){
 }
 function scrMain(){
   var un=totalUnread();
-  var tabs=[['chats','المحادثات','chat'],['status','التحديثات','updates'],['groups','المجتمعات','groups'],['calls','المكالمات','calls']];
+  var tabs=[['chats','الدردشات','chat'],['status','التحديثات','updates'],['groups','المجتمعات','groups'],['calls','المكالمات','calls']];
   var nav=tabs.map(function(t){
     return '<button class="bnav'+(view.tab===t[0]?' on':'')+'" onclick="setTab(\''+t[0]+'\')">'
-      +'<span class="ic">'+ic(t[2])+(t[0]==='chats'&&un?'<span class="bdg">'+un+'</span>':'')+'</span>'+t[1]+'</button>';
+      +'<span class="ic">'+ic(t[2])+(t[0]==='chats'&&un?'<span class="bdg">'+(un>99?'99+':un)+'</span>':'')+'</span>'+t[1]+'</button>';
   }).join('');
   var body = view.tab==='chats'?tabChats():view.tab==='status'?tabStatus()
            : view.tab==='groups'?tabGroups():tabCalls();
   var title=view.tab==='chats'?'واصل':view.tab==='status'?'التحديثات':view.tab==='groups'?'المجتمعات':'المكالمات';
   return '<div class="screen on">'
     +'<div class="topbar"><div class="title">'+title+'</div>'
-    +(view.tab==='chats'?'<button class="iconbtn" title="الكاميرا" onclick="go(\'contacts\')">'+ic('camera')+'</button>':'')
+    +(view.tab==='chats'?'<button class="iconbtn" title="الكاميرا" onclick="addStatus()">'+ic('camera')+'</button>'
+      :'<button class="iconbtn" title="بحث" onclick="go(\'contacts\')">'+ic('search')+'</button>')
     +'<button class="iconbtn" title="القائمة" onclick="toggleMenu(event)">'+ic('dots')+'</button></div>'
     +'<div class="menu" id="mainMenu">'
     +'<div onclick="go(\'new-group\')">مجموعة جديدة</div>'
-    +'<div onclick="go(\'contacts\')">جهات الاتصال</div>'
-    +'<div onclick="go(\'appearance\')">المظهر والخلفيات</div>'
+    +'<div onclick="go(\'new-group\')">مجتمع جديد</div>'
+    +'<div onclick="showStarred()">مميزة بنجمة</div>'
+    +'<div onclick="markAllRead()">قراءة الكل</div>'
     +'<div onclick="go(\'settings\')">الإعدادات</div></div>'
     +body
-    +(view.tab==='chats'?'<button class="fab" onclick="go(\'contacts\')" title="محادثة جديدة">'+ic('newchat')+'</button>':'')
-    +(view.tab==='status'?'<button class="fab" onclick="addStatus()" title="حالة جديدة">'+ic('camera')+'</button>':'')
+    +(view.tab==='chats'?'<button class="fab" onclick="go(\'contacts\')" title="محادثة جديدة">'+ic('newchat2')+'</button>':'')
+    +(view.tab==='status'?'<button class="fab fab2" onclick="addStatus()" title="كتابة حالة">'+ic('edit')+'</button><button class="fab" onclick="addStatus()" title="حالة جديدة">'+ic('camera')+'</button>':'')
     +(view.tab==='calls'?'<button class="fab" onclick="go(\'contacts\')" title="مكالمة جديدة">'+ic('calls')+'</button>':'')
     +'<div class="bottomnav">'+nav+'</div>'
     +'</div>';
+}
+function markAllRead(){S.chats.forEach(function(c){c.unread=0;});save();render();toast('قُرئت كل المحادثات');}
+function showStarred(){
+  var items=[];
+  S.chats.forEach(function(c){(c.messages||[]).forEach(function(m){if(m.starred)items.push({c:c,m:m});});});
+  showSheet('<h3>مميزة بنجمة</h3>'+(items.length?items.map(function(x){
+    return '<div class="row" onclick="closeSheet();openChat(\''+x.c.id+'\')"><div class="mid"><div class="name">'+esc(x.c.name)+'</div><div class="sub">'+esc(msgPreview(x.m))+'</div></div><div class="meta"><div class="time">'+esc(x.m.time||'')+'</div></div></div>';
+  }).join(''):'<div class="empty">لا توجد رسائل مميزة بنجمة بعد.<br>اضغط مطولاً على رسالة لتمييزها.</div>')
+  +'<button class="btn ghost" onclick="closeSheet()">إغلاق</button>');
 }
 function toggleMenu(e){e.stopPropagation();document.getElementById('mainMenu').classList.toggle('on');}
 document.addEventListener('click',function(){var m=document.getElementById('mainMenu');if(m)m.classList.remove('on');});
@@ -670,11 +763,11 @@ function sortedChats(list){
 }
 function tabChats(){
   var q=view.query.trim();
-  var list=sortedChats(S.chats.filter(function(c){return (view.showArchived||!c.archived)&&(!q||c.name.indexOf(q)>-1)&&(view.filter!=='unread'||c.unread>0)&&(view.filter!=='groups'||c.type==='group');}));
+  var list=sortedChats(S.chats.filter(function(c){return (view.showArchived||!c.archived)&&(!q||c.name.indexOf(q)>-1)&&(view.filter!=='unread'||c.unread>0)&&(view.filter!=='groups'||c.type==='group')&&(view.filter!=='fav'||c.pinned);}));
   var archN=S.chats.filter(function(c){return c.archived;}).length;
-  return fbBanner()+(archN?'<div class="row" onclick="view.showArchived=!view.showArchived;render()"><div class="av" style="background:#8696a0">🗄️</div><div class="mid"><div class="name">المؤرشفة</div><div class="sub">'+archN+' محادثة • '+(view.showArchived?'اضغط للإخفاء':'اضغط للعرض')+'</div></div></div>':'')+'<div class="searchbar"><div class="sbox">'+ic('search')+'<input placeholder="بحث" value="'+esc(view.query)
+  return fbBanner()+(archN?'<div class="row" onclick="view.showArchived=!view.showArchived;render()"><div class="av" style="background:#8696a0">🗄️</div><div class="mid"><div class="name">المؤرشفة</div><div class="sub">'+archN+' محادثة • '+(view.showArchived?'اضغط للإخفاء':'اضغط للعرض')+'</div></div></div>':'')+'<div class="searchbar"><div class="sbox">'+ic('search')+'<input placeholder="اسأل واصل أو ابحث" value="'+esc(view.query)
     +'" oninput="view.query=this.value;refreshList()"></div></div>'
-    +'<div class="chips">'+[['all','الكل'],['unread','غير مقروءة'],['groups','المجموعات']].map(function(f){
+    +'<div class="chips">'+[['all','الكل'],['unread','غير مقروءة'+(totalUnread()?' '+(totalUnread()>99?'+99':totalUnread()):'')],['fav','المفضلة'],['groups','المجموعات']].map(function(f){
       return '<button class="chip'+(view.filter===f[0]?' on':'')+'" onclick="view.filter=\''+f[0]+'\';render()">'+f[1]+'</button>';}).join('')+'</div>'
     +'<div class="list" id="chatList">'
     +(list.length?list.map(chatRow).join(''):(q?'<div class="empty">لا توجد محادثات مطابقة لبحثك.</div>':'<div class="empty">💬<br><b>لا توجد محادثات بعد</b><br>اضغط زر المحادثة الجديدة واختر أحد المسجّلين على واصل لبدء أول محادثة حقيقية.</div>'))
@@ -688,42 +781,69 @@ function refreshList(){
 }
 function tabGroups(){
   var gs=sortedChats(S.chats.filter(function(c){return c.type==='group';}));
-  return '<div class="list"><div class="row" onclick="go(\'new-group\')">'
-    +'<div class="av" style="background:#00a884">＋</div>'
-    +'<div class="mid"><div class="name">مجموعة جديدة</div><div class="sub">'
-    +(S.fbState==='connected'?'مجموعة سحابية حقيقية مع المسجّلين':'أنشئ مجموعة مع أهلك أو أصحابك')+'</div></div></div>'
-    +(gs.length?gs.map(chatRow).join(''):'<div class="empty">👥<br><b>لا توجد مجموعات بعد</b><br>أنشئ مجموعة سحابية مع المسجّلين من الأعلى.</div>')+'</div>';
+  var h='<div class="list"><div class="row" onclick="go(\'new-group\')">'
+    +'<div class="avSq">'+ic('groups')+'<span class="statusPlus">+</span></div>'
+    +'<div class="mid"><div class="name">مجتمع جديد</div></div></div>';
+  if(gs.length){
+    h+=gs.map(function(c){
+      var lm=lastMsg(c);
+      return '<div class="row" onclick="openChat(\''+c.id+'\')">'+avHtml(c.name,false,false,false,0,c.photo)
+        +'<div class="mid"><div class="name">'+esc(c.name)+'</div></div></div>'
+        +'<div class="row" onclick="openChat(\''+c.id+'\')"><div class="avSq chanAv">'+ic('mega')+'</div>'
+        +'<div class="mid"><div class="name">الإعلانات</div><div class="sub">'+esc(lm?msgPreview(lm):'تمت إضافتك.')+'</div></div>'
+        +'<div class="meta"><div class="time'+(c.unread?' unread':'')+'">'+esc(lm?lm.time:'')+'</div>'
+        +(c.unread?'<span class="unreadb">'+(c.unread>99?'99+':c.unread)+'</span>':'')+'</div></div>';
+    }).join('')+'<div class="row" onclick="view.filter=\'groups\';setTab(\'chats\')"><div class="mid"><div class="sub" style="font-size:15px">مشاهدة الكل</div></div><span style="color:var(--muted)">‹</span></div>';
+  }else{
+    h+='<div class="empty">👥<br><b>لا توجد مجتمعات بعد</b><br>أنشئ مجتمعاً مع أهلك أو أصحابك من الأعلى.</div>';
+  }
+  return h+'</div>';
 }
 function tabStatus(){
   var mine=S.myStatus;
-  var h='<div class="list"><div class="row" onclick="addStatus()">'
-    +'<div class="av" style="background:'+avColor(S.profile.name)+'">'
-    +(S.profile.photo?'<img src="'+esc(S.profile.photo)+'">':esc(initial(S.profile.name)))
-    +'<span class="dot" style="background:#00a884;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center">＋</span></div>'
-    +'<div class="mid"><div class="name">حالتي</div><div class="sub">'
-    +(mine?esc(mine.text||'📷 صورة')+' • '+esc(mine.time):'اضغط لإضافة حالة تظهر 24 ساعة')+'</div></div></div>';
+  var h='<div class="list"><div class="secTitle">الحالة</div>'
+    +'<div class="row" onclick="addStatus()"><div class="avWrap">'
+    +avHtml(S.profile.name,false,false,false,0,S.profile.photo)
+    +'<span class="statusPlus">+</span></div>'
+    +'<div class="mid"><div class="name">إضافة حالة</div><div class="sub">'
+    +(mine?esc(mine.text||'صورة')+' • '+esc(mine.time):'شارك فكرة')+'</div></div></div>'
+    +'<div class="row" onclick="addStatus()"><div class="avWrap"><div class="avSq" style="border-radius:50%">'+ic('mega')+'</div><span class="statusPlus">+</span></div>'
+    +'<div class="mid"><div class="name">إضافة حالة قناة</div><div class="sub">تختفي بعد 24 ساعة</div></div></div>';
   var cloud=S.cloudStatuses.filter(function(s){return s.uid!==S.auth.uid&&s.expires>Date.now();});
   if(cloud.length){
-    h+='<div class="sec" style="padding-bottom:0"><h3>التحديثات الأخيرة</h3></div>';
+    h+='<div class="secTitle" style="font-size:15px;color:var(--muted);font-weight:400">الحالات الحديثة</div>';
     h+=cloud.map(function(s){
       return '<div class="row" onclick="viewCloudStatus(\''+s.id+'\')">'+avHtml(s.name,false,true,s.seen,0,s.photo)
         +'<div class="mid"><div class="name">'+esc(s.name)+'</div><div class="sub">'+esc(fmtTime(s.ts))+'</div></div></div>';
     }).join('');
   }
-  if(!cloud.length)h+='<div class="empty">🌅<br><b>لا توجد حالات بعد</b><br>انشر حالتك من الأعلى، وستظهر هنا حالات المسجّلين لمدة 24 ساعة.</div>';
-  return h+'</div>';
+  h+='<div class="secTitle">القنوات</div>'
+    +'<div class="row" onclick="toast(\'القنوات قادمة قريباً في واصل\')"><div class="avSq chanAv">'+ic('mega')+'</div>'
+    +'<div class="mid"><div class="name">قنوات واصل</div><div class="sub">تابع قنواتك المفضلة هنا قريباً</div></div></div>'
+    +'</div>';
+  return h;
 }
 function tabCalls(){
-  var h='<div class="list"><div class="note" style="margin:14px">📞 المكالمات تعمل بين المسجّلين. قد لا تتصل على بعض الشبكات الصارمة لغياب خادم TURN — جرّبها مع صديق مسجّل من أي محادثة فردية.</div>';
+  var acts=[['calls','مكالمة',"go('contacts')"],['cal','جدولة',"toast('جدولة المكالمات قادمة قريباً')"],
+    ['dial','لوحة الأرقام','showDialpad()'],['invite','مفضلة',"go('contacts')"]];
+  var h='<div class="list"><div class="callActs">'+acts.map(function(a){
+    return '<button class="callAct" onclick="'+a[2]+'"><span class="circ">'+ic(a[0])+'</span>'+a[1]+'</button>';
+  }).join('')+'</div><div class="secTitle">الحديثة</div>';
   var rows=(S.callLog||[]);
   h+=rows.map(function(c){
     return '<div class="row">'+avHtml(c.name)
-      +'<div class="mid"><div class="name" style="'+(c.missed?'color:var(--red)':'')+'">'+esc(c.name)+'</div>'
-      +'<div class="sub">'+(c.missed?'↙ ':'↗ ')+esc(c.kind)+' • '+esc(c.time)+'</div></div>'
-      +'<span style="font-size:20px;color:var(--green2)">📞</span></div>';
+      +'<div class="mid"><div class="name" style="'+(c.missed?'color:#f15c6d':'')+'">'+esc(c.name)+'</div>'
+      +'<div class="sub"><span style="color:'+(c.missed?'#f15c6d':'#25d366')+'">'+(c.missed?'↙':'↗')+'</span> '+esc(c.time)+'</div></div>'
+      +'<span class="callPhone">'+ic('calls')+'</span></div>';
   }).join('');
-  if(!rows.length)h+='<div class="empty">📞<br><b>لا توجد مكالمات بعد</b><br>ابدأ مكالمة صوتية أو مرئية من أي محادثة فردية مع مسجّل.</div>';
+  if(!rows.length)h+='<div class="empty">📞<br><b>لا توجد مكالمات بعد</b><br>ابدأ مكالمة من الأعلى أو من أي محادثة فردية.</div>';
   return h+'</div>';
+}
+function showDialpad(){
+  showSheet('<h3>لوحة الأرقام</h3><div class="field"><label>رقم الهاتف</label>'
+    +'<input id="dialNum" dir="ltr" inputmode="tel" placeholder="+249..."></div>'
+    +'<button class="btn" onclick="closeSheet();go(\'contacts\')">بحث عن الرقم في المسجّلين</button>'
+    +'<button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
 }
 
 /* ---------- chat ---------- */
@@ -1252,26 +1372,52 @@ function createGroup(){
 /* ---------- settings / privacy / appearance / firebase ---------- */
 function scrSettings(){
   var p=S.profile;
-  return '<div class="screen on">'+subHead('الإعدادات')+'<div class="list">'
-    +'<div class="row" onclick="editProfile()">'+avHtml(p.name,false,false,false,0,p.photo)
-    +'<div class="mid"><div class="name">'+esc(p.name)+'</div><div class="sub">'+esc(p.about)+'</div>'
-    +'<div class="sub" dir="ltr" style="text-align:right">'+esc(maskPhone(S.phone))+'</div>'
-    +'<div class="sub" dir="ltr" style="text-align:right">'+esc(S.email||'')+(S.emailVerified?' ✅':'')+'</div></div></div>'
-    +'<div class="switchrow" onclick="go(\'privacy\')"><div class="mid"><div class="t">🔒 الخصوصية</div>'
-    +'<div class="s">آخر ظهور، الصورة، الحالة، علامات القراءة</div></div><span>‹</span></div>'
-    +'<div class="switchrow" onclick="go(\'appearance\')"><div class="mid"><div class="t">🎨 المظهر والخلفيات</div>'
-    +'<div class="s">ليلي/نهاري، خلفية المحادثة، حجم الخط، الأصوات</div></div><span>‹</span></div>'
-    +'<div class="switchrow" onclick="go(\'blocked\')"><div class="mid"><div class="t">🚫 المحظورون</div>'
-    +'<div class="s">'+(S.blocked.length+S.blockedUids.length)+' محظور</div></div><span>‹</span></div>'
-    +'<div class="switchrow" onclick="go(\'help\')"><div class="mid"><div class="t">❓ المساعدة والشرح</div>'
-    +'<div class="s">بدء المحادثات والمجموعات والحالات والمكالمات والخصوصية</div></div><span>‹</span></div>'
-    +'<div class="switchrow" style="display:none" onclick="go(\'firebase\')"><div class="mid"><div class="t">إعدادات متقدمة</div>'
-    +'<div class="s">المشروع: '+esc(S.firebase.projectId)+' • '+(S.fbState==='connected'?'متصل ☁️':S.fbState==='error'?'غير متصل ⚠️':'جارٍ الاتصال…')+'</div></div><span>‹</span></div>'
-    +'<div class="sec"><div class="card"><b>واصل v4.1</b><p style="color:var(--muted);line-height:1.9;font-size:13.5px">'
-    +'محادثات ومجموعات وحالات سحابية، صور وصوت وملصقات وردود وتفاعلات، حضور وكتابة وإشعارات محلية، ومكالمات WebRTC. '
-    +'كل البيانات حقيقية بلا أي محاكاة. التحقق بالإيميل حقيقي ورقم الهاتف هوية الملف. قد لا تصل الإشعارات عند إغلاق التطبيق تماماً، وقد لا تتصل المكالمات على بعض الشبكات الصارمة.</p></div>'
-    +'<button class="btn ghost" style="color:var(--red);border-color:var(--red)" onclick="resetApp()">تسجيل الخروج ومسح البيانات</button></div>'
+  var items=[
+    ['key','الحساب','إشعارات الأمان، تسجيل الخروج','editProfile()'],
+    ['lock','الخصوصية','الحسابات المحظورة، الرسائل ذاتية الاختفاء',"go('privacy')"],
+    ['list','القوائم','إدارة الأشخاص والمجموعات',"go('contacts')"],
+    ['chat','الدردشات','سجل الدردشة، نسخة احتياطية',"go('appearance')"],
+    ['palette','الشكل','سمة الدردشة، أيقونة التطبيق، سمة التطبيق','showThemeSheet()'],
+    ['bell','الإشعارات','نغمات الرسالة والمجموعة والمكالمة',"go('appearance')"],
+    ['storage','التخزين والبيانات','استعمال الشبكة، التنزيل التلقائي',"toast('بياناتك محفوظة على هاتفك')"],
+    ['access','الوصول','زيادة التباين، الرسوم المتحركة',"go('appearance')"],
+    ['globe','لغة التطبيق','العربية (لغة الجهاز)',"toast('لغة التطبيق: العربية')"],
+    ['help','المساعدة والملاحظات','مركز المساعدة، اتصل بنا، سياسة الخصوصية',"go('help')"],
+    ['invite','دعوة صديق','','inviteFriend()'],
+    ['update','تحديثات التطبيق','','checkUpdate(true)']
+  ];
+  return '<div class="screen on"><div class="list">'
+    +'<div class="setHero"><div class="setTop"><button class="iconbtn" onclick="go(\'main\')">'+ic('back')+'</button>'
+    +'<div class="grp"><button class="iconbtn" onclick="toast(\'رمزك: '+esc(maskPhone(S.phone))+'\')">'+ic('qr')+'</button>'
+    +'<button class="iconbtn" onclick="editProfile()">'+ic('edit')+'</button></div></div>'
+    +'<div class="bubble">'+esc(p.about||'ماذا يحدث؟')+'</div>'
+    +'<div onclick="editProfile()">'+avHtml(p.name,false,false,false,124,p.photo)+'</div>'
+    +'<h2>'+esc(p.name)+'</h2><div class="handle">@'+esc((S.phone||'').replace(/[^0-9]/g,''))+'</div>'
+    +(S.emailVerified?'<div class="linked">بريدك مثبت ✓</div>':'')
+    +'</div>'
+    +items.map(function(it){
+      return '<div class="setItem" onclick="'+it[3]+'"><span class="sic">'+ic(it[0])+'</span>'
+        +'<div class="mid"><div class="t">'+it[1]+'</div>'+(it[2]?'<div class="s">'+it[2]+'</div>':'')+'</div></div>';
+    }).join('')
+    +'<div class="sec"><button class="btn ghost" style="color:var(--red);border-color:var(--red)" onclick="resetApp()">تسجيل الخروج ومسح البيانات</button>'
+    +'<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">واصل v4.1</p></div>'
     +'</div></div>';
+}
+
+function showThemeSheet(){
+  var t=S.settings.theme;
+  showSheet('<h3>المظهر</h3>'
+  +[['light','فاتح'],['dark','داكن'],['auto','تلقائي (حسب الجهاز)']].map(function(o){
+    return '<div class="setItem" onclick="setTheme(\''+o[0]+'\');closeSheet()"><span class="sic">'+ic(o[0]==='dark'?'lock':o[0]==='light'?'palette':'globe')+'</span><div class="mid"><div class="t">'+o[1]+'</div></div>'+(t===o[0]?'<span style="color:#25d366;font-size:20px">●</span>':'')+'</div>';
+  }).join('')
+  +'<button class="btn ghost" onclick="closeSheet();go(\'appearance\')">خلفيات وأصوات الدردشة</button>'
+  +'<button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
+}
+function inviteFriend(){
+  var txt='جرّب واصل — تطبيق مراسلة حقيقي: https://mfawwq9-sys.github.io/WASEL/';
+  if(navigator.share){navigator.share({title:'واصل',text:txt}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('نُسخ رابط الدعوة');}
+  else toast(txt);
 }
 function editProfile(){
   var avs='';for(var i=1;i<=N_AV;i++)
@@ -1329,8 +1475,9 @@ function scrAppearance(){
     wps+='<img src="wallpapers/wp'+i+'.jpg" class="'+(st.wallpaper===i?'sel':'')+'" onclick="setWallpaper('+i+')">';
   return '<div class="screen on">'+subHead('المظهر والخلفيات','settings')+'<div class="list"><div class="sec">'
     +'<h3>الوضع</h3><div class="seg">'
-    +'<button class="'+(st.theme==='light'?'on':'')+'" onclick="setTheme(\'light\')">☀️ نهاري</button>'
-    +'<button class="'+(st.theme==='dark'?'on':'')+'" onclick="setTheme(\'dark\')">🌙 ليلي</button></div>'
+    +'<button class="'+(st.theme==='light'?'on':'')+'" onclick="setTheme(\'light\')">فاتح</button>'
+    +'<button class="'+(st.theme==='dark'?'on':'')+'" onclick="setTheme(\'dark\')">داكن</button>'
+    +'<button class="'+(st.theme==='auto'?'on':'')+'" onclick="setTheme(\'auto\')">تلقائي</button></div>'
     +'<h3 style="margin-top:22px">خلفية المحادثة</h3><div class="thumbgrid">'+wps+'</div>'
     +'<h3 style="margin-top:22px">حجم خط الرسائل</h3><div class="seg">'
     +[14,15.5,17,19].map(function(s){
@@ -2195,7 +2342,7 @@ window.onerror=function(msg,src,line){
 };
 /* فحص التحديثات من GitHub */
 var APP_VERSION_CODE=7;
-function checkUpdate(){
+function checkUpdate(manual){
   fetch('https://raw.githubusercontent.com/mfawwq9-sys/wasel/main/version.json',{cache:'no-store'})
   .then(function(r){return r.json();})
   .then(function(v){
@@ -2203,10 +2350,10 @@ function checkUpdate(){
       showSheet('<h3>تحديث جديد متاح 🎉</h3><p>نسخة واصل '+esc(v.versionName||'')+' جاهزة للتنزيل.</p>'
         +'<button class="btn" onclick="window.open(\''+(v.downloadUrl||'https://github.com/mfawwq9-sys/wasel/releases/latest')+'\',\'_blank\')">تنزيل التحديث</button>'
         +'<button class="btn ghost" onclick="closeSheet()">لاحقاً</button>');
-    }
-  }).catch(function(){});
+    }else if(manual)toast('واصل محدّث — لا تحديث جديد');
+  }).catch(function(){if(manual)toast('تعذّر فحص التحديثات');});
 }
-setTimeout(checkUpdate,3000);
+setTimeout(function(){checkUpdate(false);},3000);
 
 render();
 if(S.verified&&S.emailVerified)initFirebase();
