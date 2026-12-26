@@ -163,6 +163,108 @@ body.dark .syschip span{background:#182229;color:#8696a0}
 .callbtns button.end{background:#d32f2f}
 .callbtns button.accept{background:#00a884}
 a{color:var(--green2)}
+
+/* ===== واصل v4.2 — واجهة احترافية بنمط تطبيقات المراسلة الحديثة ===== */
+:root{--green:#008069;--green2:#008069;--accent:#25d366;--bg:#ffffff;--chatbg:#ece5dd;
+--bubble-me:#d9fdd3;--bubble-them:#ffffff;--ink:#111b21;--muted:#667781;--line:#e9edef;
+--panel:#ffffff;--soft:#f0f2f5;--navbg:#ffffff;--navpill:#d9fdd3;--searchbg:#f0f2f5}
+body.dark{--green:#1f2c34;--green2:#00a884;--bg:#111b21;--chatbg:#0b141a;--bubble-me:#005c4b;
+--bubble-them:#1f2c34;--ink:#e9edef;--muted:#8696a0;--line:#222d34;--panel:#1f2c34;--soft:#2a3942;
+--navbg:#1f2c34;--navpill:#103529;--searchbg:#202c33}
+.topbar{background:var(--green);padding:13px 16px;gap:4px;box-shadow:0 1px 3px rgba(11,20,26,.18);z-index:6}
+body.dark .topbar{box-shadow:none;border-bottom:1px solid var(--line)}
+.topbar .title{font-size:21px;font-weight:700;letter-spacing:.2px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;padding:0}
+.iconbtn:active{background:rgba(255,255,255,.16)}
+.iconbtn svg{width:24px;height:24px;fill:currentColor;flex:none}
+.bottomnav{flex:none;display:flex;background:var(--navbg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.bnav{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-family:inherit;cursor:pointer;color:var(--muted);font-size:12px;padding:2px 0 0;position:relative}
+.bnav .ic{width:58px;height:30px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative}
+.bnav svg{width:24px;height:24px;fill:currentColor}
+.bnav.on{color:var(--ink);font-weight:700}
+.bnav.on .ic{background:var(--navpill);color:#008069}
+body.dark .bnav.on .ic{color:#00a884}
+.bnav .bdg{position:absolute;top:-3px;inset-inline-end:8px;background:#25d366;color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--navbg)}
+.fab{bottom:92px;inset-inline-start:auto;inset-inline-end:16px;background:#00a884;width:56px;height:56px;box-shadow:0 4px 14px rgba(11,20,26,.28);display:flex;align-items:center;justify-content:center}
+.fab svg{width:26px;height:26px;fill:#fff}
+.searchbar{padding:8px 14px 4px}
+.searchbar .sbox{display:flex;align-items:center;gap:10px;background:var(--searchbg);border-radius:24px;padding:0 14px}
+.searchbar .sbox svg{width:20px;height:20px;fill:var(--muted);flex:none}
+.searchbar input{background:transparent;border-radius:0;padding:11px 0;font-size:15.5px}
+.chips{display:flex;gap:8px;padding:8px 14px 6px;flex:none;overflow-x:auto;background:var(--bg)}
+.chip{border:0;background:var(--soft);color:var(--muted);border-radius:16px;padding:6px 14px;font-family:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip.on{background:#d9fdd3;color:#008069;font-weight:700}
+body.dark .chip.on{background:#103529;color:#00a884}
+.row{padding:10px 16px;border-bottom:0;gap:13px;position:relative}
+.row::after{content:'';position:absolute;bottom:0;inset-inline-start:82px;inset-inline-end:0;height:1px;background:var(--line)}
+.row .av{width:53px;height:53px;font-size:21px}
+.row .name{font-size:17px;font-weight:400}
+.row .sub{font-size:14px;margin-top:3px;display:flex;align-items:center;gap:4px}
+.row .sub .ticks{flex:none}
+.row .time{font-size:12px}
+.unreadb{background:#25d366;min-width:20px;height:20px;font-size:11.5px}
+.chathead{background:var(--green);padding:7px 8px;gap:6px;box-shadow:0 1px 3px rgba(11,20,26,.18);z-index:6}
+body.dark .chathead{box-shadow:none;border-bottom:1px solid var(--line)}
+.chathead .av{width:40px;height:40px}
+.chathead .name{font-size:16.5px;font-weight:600}
+.chathead .sub{color:rgba(255,255,255,.82);font-size:12.5px}
+body.dark .chathead .sub{color:#8696a0}
+.msgs{padding:14px 14px 10px}
+.bub{max-width:78%;padding:6px 9px 5px;border-radius:8px;margin:2.5px 0;line-height:1.55;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.bub.me{border-top-left-radius:8px}
+.bub.them{border-top-right-radius:8px}
+.bub .mt{margin:10px 0 0 10px;font-size:11px}
+.daychip span{background:#ffffff;color:#54656f;border-radius:8px;padding:6px 12px;font-size:12.5px}
+body.dark .daychip span{background:#1f2c34;color:#8696a0}
+.syschip span{background:#fdf3c6;color:#54656f}
+body.dark .syschip span{background:#182229;color:#ffd279}
+.composerwrap{padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+.composer{gap:6px}
+.composer .box{border-radius:26px;padding:1px 4px;box-shadow:0 1px 2px rgba(11,20,26,.15)}
+.composer .box .iconbtn{color:var(--muted);width:40px;height:44px}
+.composer textarea{font-size:16.5px;padding:10px 2px;min-width:0}
+.composer .box{min-width:0}
+.bub{padding-bottom:7px}
+.bub .mt{margin-top:12px}
+.sendbtn{width:48px;height:48px;background:#00a884;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(11,20,26,.25)}
+.sendbtn svg{width:24px;height:24px;fill:#fff}
+.menu{top:58px;border-radius:10px;min-width:230px;padding:6px 0}
+.menu div{padding:12px 18px;font-size:15.5px}
+.sec h3{color:#008069;font-size:13.5px;font-weight:700}
+body.dark .sec h3{color:#00a884}
+.empty{padding:56px 30px}
+.empty b{color:var(--ink);font-size:16.5px}
+.note{border-radius:10px}
+/* onboarding */
+.ob{padding:0 30px 26px;text-align:center}
+.obtop{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 0 0;color:var(--muted)}
+.oblogo{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5b1226,#2a060f 78%);border:2.5px solid var(--gold);color:#e8c766;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:34px auto 6px;box-shadow:0 6px 20px rgba(42,6,15,.35)}
+.oblogo.mail{background:#d9fdd3;border:0;color:#008069;box-shadow:none}
+body.dark .oblogo.mail{background:#103529;color:#00a884}
+.oblogo svg{width:46px;height:46px;fill:currentColor}
+.ob h1{font-size:24px;font-weight:700;color:#008069;margin:16px 0 10px}
+body.dark .ob h1{color:#e9edef}
+.ob .lead{font-size:14.5px;line-height:1.75;color:var(--muted);max-width:330px;margin:0 auto}
+.ob .field{max-width:340px;margin-top:30px}
+.ob .field label{color:#008069;font-size:13px}
+body.dark .ob .field label{color:#00a884}
+.ob .field input,.ob .field select{border-bottom:1.5px solid #25d366;padding:9px 2px;font-size:16.5px;text-align:center}
+.ob .field input:focus,.ob .field select:focus{border-bottom:2px solid #008069}
+.ob .phonerow{gap:0}
+.ob .phonerow .cc{width:118px}
+.ob .phonerow .num{text-align:left}
+.ob .btn{background:#00a884;border-radius:24px;padding:13px 0;width:190px;min-width:0;font-size:15.5px;margin-top:auto;box-shadow:0 2px 8px rgba(0,168,132,.35)}
+.ob .btn.ghost{background:none;border:0;color:#008069;box-shadow:none;width:auto;padding:10px 16px;margin-top:6px;font-weight:600}
+body.dark .ob .btn.ghost{color:#00a884}
+.ob .spacer{flex:1;min-height:26px}
+.ob .terms{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:20px;max-width:320px}
+.ob .terms a{color:#008069;text-decoration:none}
+body.dark .ob .terms a{color:#00a884}
+.ob .note{margin-top:22px;text-align:center}
+.steps{max-width:330px;width:100%;text-align:start;margin-top:24px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:14.5px;color:var(--ink);line-height:1.7}
+.step .n{width:26px;height:26px;border-radius:50%;background:#d9fdd3;color:#008069;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+body.dark .step .n{background:#103529;color:#00a884}
 </style>
 </head>
 <body>
@@ -186,6 +288,26 @@ function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).sl
 var AV_COLORS=['#128C7E','#7b5ea7','#c05a2e','#2e7dc0','#b03a5b','#5a8a2e','#8a6d2e','#3a7ca5'];
 function avColor(name){var h=0;name=name||'؟';for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
 function initial(name){return (name||'؟').trim().charAt(0);}
+
+var ICONS={
+chat:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>',
+updates:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-13a5 5 0 1 0 5 5 5 5 0 0 0-5-5z"/></svg>',
+groups:'<svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a4 4 0 1 0-.6-7.95A6 6 0 0 1 8 11zm8 2c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4zm-10.4.41C4.4 13.9 0 15.03 0 17v3h6v-3c0-1.53-.54-2.73-1.4-3.59z" transform="scale(.92) translate(1,0)"/></svg>',
+calls:'<svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.4 11.4 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01z"/></svg>',
+camera:'<svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2z"/></svg>',
+search:'<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>',
+dots:'<svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+video:'<svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>',
+emoji:'<svg viewBox="0 0 24 24"><path d="M11.99 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10zM12 20a8 8 0 1 1 8-8 8 8 0 0 1-8 8zM8.5 10A1.5 1.5 0 1 1 10 8.5 1.5 1.5 0 0 1 8.5 10zm7 0A1.5 1.5 0 1 1 17 8.5a1.5 1.5 0 0 1-1.5 1.5zM12 18a6 6 0 0 1-4.6-2.42.75.75 0 0 1 1.2-.9A4.5 4.5 0 0 0 12 16.5a4.5 4.5 0 0 0 3.4-1.82.75.75 0 0 1 1.2.9A6 6 0 0 1 12 18z"/></svg>',
+attach:'<svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1.5 1.5 0 0 1-3 0V6H9v9.5a3 3 0 0 0 6 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></svg>',
+mic:'<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>',
+send:'<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>',
+stop:'<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>',
+back:'<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>',
+mail:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>',
+newchat:'<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 11H7V9H5v2H3v2h2v2h2v-2h2zm6 0h-2V9h-2v2h-2v2h2v2h2v-2h2z" transform="translate(0,0)"/></svg>'};
+function ic(n){return ICONS[n]||'';}
+
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';
   clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3600);}
 function bridge(){return window.AndroidBridge||null;}
@@ -251,7 +373,7 @@ function applySettings(){
 }
 applySettings();
 
-var view={screen:(S.verified&&S.emailVerified)?'main':(S.verified?'email':'welcome'),tab:'chats',chatId:null,query:'',
+var view={filter:'all',screen:(S.verified&&S.emailVerified)?'main':(S.verified?'email':'welcome'),tab:'chats',chatId:null,query:'',
   picker:'',replyTo:null,chatSearch:'',recording:false,recStart:0};
 var app=document.getElementById('app');
 function chatById(id){for(var i=0;i<S.chats.length;i++)if(S.chats[i].id===id)return S.chats[i];return null;}
@@ -267,21 +389,24 @@ function totalUnread(){return S.chats.reduce(function(a,c){return a+(c.unread||0
 var obPhone='';
 function scrWelcome(){
   return '<div class="screen on"><div class="ob">'
-  +'<div class="logo">و</div><h1>مرحباً بك في واصل</h1>'
-  +'<p class="lead">تواصل مع أهلك وأصحابك بسرعة وبساطة: رسائل وصور وصوت وملصقات ومجموعات وحالات ومكالمات — بواجهة مألوفة وسهلة.</p>'
+  +'<div class="oblogo">و</div><h1>مرحباً بك في واصل</h1>'
+  +'<p class="lead">اقرأ <a href="#" onclick="return false">سياسة الخصوصية</a> الخاصة بنا. اضغط «المتابعة والموافقة» لقبول <a href="#" onclick="return false">شروط الاستخدام</a>.</p>'
+  +'<div class="spacer"></div>'
   +'<button class="btn" onclick="go(\'phone\')">المتابعة والموافقة</button>'
-  +'<div class="note">☁️ <b>تحقق حقيقي بالإيميل:</b> ستصلك رسالة تحقق إلى بريدك، ولن تدخل قبل إثباته. رقم هاتفك هو هويتك داخل واصل.</div>'
-  +'<p class="lead" style="font-size:12.5px;margin-top:18px">بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية الخاصة بواصل.</p>'
+  +'<p class="terms">رسائل وصور وصوت ومجموعات وحالات ومكالمات — مع أهلك وأصحابك، بسرعة وبساطة.</p>'
   +'</div></div>';
 }
 function scrPhone(){
+  var countries=[['السودان','+249'],['مصر','+20'],['السعودية','+966'],['الإمارات','+971'],['قطر','+974'],['الكويت','+965'],['ليبيا','+218'],['إثيوبيا','+251'],['تشاد','+235'],['جنوب السودان','+211']];
+  var opts=countries.map(function(c){return '<option value="'+c[1]+'">'+c[0]+' ‎'+c[1]+'</option>';}).join('');
   return '<div class="screen on"><div class="ob">'
-  +'<h1 style="color:var(--green2)">أدخل رقم هاتفك</h1>'
-  +'<p class="lead">رقم هاتفك هو هويتك في واصل. اختر رمز الدولة وأدخل رقمك، ثم أثبت بريدك الإلكتروني في الخطوة التالية.</p>'
-  +'<div class="field"><div class="phonerow">'
-  +'<input class="cc" id="cc" value="+249" inputmode="tel" dir="ltr">'
-  +'<input class="num" id="num" placeholder="9xxxxxxxx" inputmode="tel" dir="ltr">'
+  +'<div class="oblogo">و</div><h1>أدخل رقم هاتفك</h1>'
+  +'<p class="lead">سيكون رقم هاتفك هو هويتك في واصل. اختر دولتك وأدخل رقمك.</p>'
+  +'<div class="field"><select id="ccsel" onchange="document.getElementById(\'cc\').value=this.value">'+opts+'</select>'
+  +'<div class="phonerow"><input class="cc" id="cc" value="+249" inputmode="tel" dir="ltr">'
+  +'<input class="num" id="num" placeholder="رقم الهاتف" inputmode="tel" dir="ltr" autocomplete="tel">'
   +'</div></div><div class="err" id="perr"></div>'
+  +'<div class="spacer"></div>'
   +'<button class="btn" onclick="submitPhone()">التالي</button>'
   +'</div></div>';
 }
@@ -295,20 +420,19 @@ function submitPhone(){
 function scrEmail(){
   var link=S.verified&&!S.emailVerified;
   return '<div class="screen on"><div class="ob">'
-  +'<h1 style="color:var(--green2)">'+(link?'أثبت بريدك الإلكتروني':'التحقق بالإيميل')+'</h1>'
-  +'<p class="lead">'+(link
-    ?'لحماية حسابك، اربط بريدك الإلكتروني وأثبته. ستصلك رسالة تحقق حقيقية، ولن تكمل قبل الضغط على رابطها.'
-    :'أدخل بريدك الإلكتروني وكلمة مرور لحسابك. ستصلك رسالة تحقق حقيقية، ولن تدخل واصل قبل إثبات بريدك.')
-  +'</p>'
+  +'<div class="oblogo mail">'+ic('mail')+'</div>'
+  +'<h1>'+(link?'أثبت بريدك الإلكتروني':'التحقق بالإيميل')+'</h1>'
+  +'<p class="lead">أدخل بريدك الإلكتروني وكلمة مرور لحسابك. ستصلك رسالة تحقق، ولن تدخل واصل قبل إثبات بريدك.</p>'
   +'<div class="field"><label>البريد الإلكتروني</label>'
-  +'<input id="emIn" type="email" dir="ltr" placeholder="name@example.com" value="'+esc(S.email||'')+'"></div>'
-  +'<div class="field"><label>كلمة المرور (6 أحرف على الأقل)</label>'
-  +'<input id="pwIn" type="password" dir="ltr" placeholder="••••••••"></div>'
+  +'<input id="emIn" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email" value="'+esc(S.email||'')+'"></div>'
+  +'<div class="field" style="margin-top:18px"><label>كلمة المرور (6 أحرف على الأقل)</label>'
+  +'<input id="pwIn" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password"></div>'
   +'<div class="err" id="emErr"></div>'
+  +'<div class="spacer"></div>'
   +'<button class="btn" id="emBtn" onclick="submitEmail()">إرسال رسالة التحقق</button>'
-  +'<button class="btn ghost" onclick="forgotPassword()">نسيت كلمة المرور؟ أرسل رابط إعادة تعيين</button>'
+  +'<button class="btn ghost" onclick="forgotPassword()">نسيت كلمة المرور؟</button>'
   +(link?'':'<button class="btn ghost" onclick="go(\'phone\')">تغيير رقم الهاتف</button>')
-  +'<div class="note">📧 إن لم تصلك الرسالة، راجع مجلد الرسائل غير المرغوبة (Spam). رابط التحقق يصلك مباشرة إلى بريدك.</div>'
+  +'<p class="terms">إن لم تصلك الرسالة، راجع مجلد الرسائل غير المرغوبة (Spam).</p>'
   +'</div></div>';
 }
 function authErrText(msg){
@@ -407,14 +531,19 @@ function forgotPassword(){
 var resendAt=0;
 function scrVerifyEmail(){
   return '<div class="screen on"><div class="ob">'
-  +'<div class="logo">📧</div><h1>أثبت بريدك الإلكتروني</h1>'
-  +'<p class="lead">أرسلنا رسالة تحقق حقيقية إلى<br><b dir="ltr">'+esc(S.email)+'</b><br>'
-  +'افتح بريدك واضغط رابط التحقق، ثم ارجع هنا واضغط «تحققت من بريدي». لا دخول إلى واصل قبل إثبات الإيميل.</p>'
+  +'<div class="oblogo mail">'+ic('mail')+'</div><h1>أثبت بريدك الإلكتروني</h1>'
+  +'<p class="lead">أرسلنا رسالة تحقق إلى<br><b dir="ltr" style="color:var(--ink)">'+esc(S.email)+'</b></p>'
+  +'<div class="steps">'
+  +'<div class="step"><span class="n">1</span><span>افتح بريدك الإلكتروني</span></div>'
+  +'<div class="step"><span class="n">2</span><span>اضغط رابط التحقق في الرسالة</span></div>'
+  +'<div class="step"><span class="n">3</span><span>ارجع هنا واضغط «تحققت من بريدي»</span></div>'
+  +'</div>'
   +'<div class="err" id="vErr"></div>'
-  +'<button class="btn" id="vBtn" onclick="checkVerified()">تحققت من بريدي ✅</button>'
+  +'<div class="spacer"></div>'
+  +'<button class="btn" id="vBtn" onclick="checkVerified()">تحققت من بريدي</button>'
   +'<button class="btn ghost" onclick="resendVerify()">إعادة إرسال رسالة التحقق</button>'
   +'<button class="btn ghost" onclick="go(\'email\')">استخدام بريد آخر</button>'
-  +'<div class="note">راجع مجلد Spam إن لم تجد الرسالة. قد تستغرق دقيقة للوصول.</div>'
+  +'<p class="terms">راجع مجلد الرسائل غير المرغوبة (Spam) إن لم تجد الرسالة. قد تستغرق دقيقة للوصول.</p>'
   +'</div></div>';
 }
 function checkVerified(){
@@ -442,7 +571,7 @@ function finishEmailVerified(){
 }
 function scrProfileSetup(){
   return '<div class="screen on"><div class="ob">'
-  +'<h1 style="color:var(--green2)">معلومات الملف الشخصي</h1>'
+  +'<div class="oblogo">و</div><h1>معلومات الملف الشخصي</h1>'
   +'<p class="lead">أدخل اسمك وحالتك كما سيظهران لأصدقائك، واختر صورة إن أحببت.</p>'
   +'<div onclick="pickProfilePhoto()" style="cursor:pointer;margin-top:18px" id="setupAvWrap">'
   +avHtml(S.profile.name||'؟',false,false,false,96,S.profile.photo)+'</div>'
@@ -450,7 +579,7 @@ function scrProfileSetup(){
   +'<div class="field"><label>الاسم</label><input id="pname" placeholder="مثال: عبدالرحمن" value="'+esc(S.profile.name)+'"></div>'
   +'<div class="field"><label>الحالة</label><input id="pabout" value="'+esc(S.profile.about)+'"></div>'
   +'<div class="err" id="prerr"></div>'
-  +'<button class="btn" onclick="submitProfile()">ابدأ التواصل</button>'
+  +'<div class="spacer"></div><button class="btn" onclick="submitProfile()">التالي</button>'
   +'</div></div>';
 }
 function submitProfile(){
@@ -488,25 +617,28 @@ function ticksHtml(m){
 }
 function scrMain(){
   var un=totalUnread();
-  var tabs=[['chats','المحادثات'],['status','الحالات'],['groups','المجموعات'],['calls','المكالمات']];
-  var th=tabs.map(function(t){
-    return '<div class="tab'+(view.tab===t[0]?' on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]
-      +(t[0]==='chats'&&un?' <span class="bdg">'+un+'</span>':'')+'</div>';
+  var tabs=[['chats','المحادثات','chat'],['status','التحديثات','updates'],['groups','المجتمعات','groups'],['calls','المكالمات','calls']];
+  var nav=tabs.map(function(t){
+    return '<button class="bnav'+(view.tab===t[0]?' on':'')+'" onclick="setTab(\''+t[0]+'\')">'
+      +'<span class="ic">'+ic(t[2])+(t[0]==='chats'&&un?'<span class="bdg">'+un+'</span>':'')+'</span>'+t[1]+'</button>';
   }).join('');
   var body = view.tab==='chats'?tabChats():view.tab==='status'?tabStatus()
            : view.tab==='groups'?tabGroups():tabCalls();
+  var title=view.tab==='chats'?'واصل':view.tab==='status'?'التحديثات':view.tab==='groups'?'المجتمعات':'المكالمات';
   return '<div class="screen on">'
-    +'<div class="topbar"><div class="title">واصل</div>'
-    +'<button class="iconbtn" title="جهات الاتصال" onclick="go(\'contacts\')">👥</button>'
-    +'<button class="iconbtn" title="القائمة" onclick="toggleMenu(event)">⋮</button></div>'
+    +'<div class="topbar"><div class="title">'+title+'</div>'
+    +(view.tab==='chats'?'<button class="iconbtn" title="الكاميرا" onclick="go(\'contacts\')">'+ic('camera')+'</button>':'')
+    +'<button class="iconbtn" title="القائمة" onclick="toggleMenu(event)">'+ic('dots')+'</button></div>'
     +'<div class="menu" id="mainMenu">'
     +'<div onclick="go(\'new-group\')">مجموعة جديدة</div>'
     +'<div onclick="go(\'contacts\')">جهات الاتصال</div>'
     +'<div onclick="go(\'appearance\')">المظهر والخلفيات</div>'
-
     +'<div onclick="go(\'settings\')">الإعدادات</div></div>'
-    +'<div class="tabs">'+th+'</div>'+body
-    +(view.tab==='chats'?'<button class="fab" onclick="go(\'contacts\')" title="محادثة جديدة">💬</button>':'')
+    +body
+    +(view.tab==='chats'?'<button class="fab" onclick="go(\'contacts\')" title="محادثة جديدة">'+ic('newchat')+'</button>':'')
+    +(view.tab==='status'?'<button class="fab" onclick="addStatus()" title="حالة جديدة">'+ic('camera')+'</button>':'')
+    +(view.tab==='calls'?'<button class="fab" onclick="go(\'contacts\')" title="مكالمة جديدة">'+ic('calls')+'</button>':'')
+    +'<div class="bottomnav">'+nav+'</div>'
     +'</div>';
 }
 function toggleMenu(e){e.stopPropagation();document.getElementById('mainMenu').classList.toggle('on');}
@@ -514,16 +646,17 @@ document.addEventListener('click',function(){var m=document.getElementById('main
 function setTab(t){view.tab=t;view.query='';render();}
 function chatRow(c){
   var lm=lastMsg(c), blocked=isBlocked(c);
-  var sub=blocked?'🚫 محظور':(lm?((c.type==='group'&&lm.from!=='me'?(lm.senderName||lm.from)+': ':'')
-    +(lm.from==='me'?'أنت: ':'')+msgPreview(lm)):'ابدأ المحادثة');
+  var sub=blocked?'🚫 محظور':(lm?((c.type==='group'&&lm.from!=='me'?(lm.senderName?lm.senderName+': ':''):'')
+    +msgPreview(lm)):'ابدأ المحادثة');
+  var subHtml=(lm&&lm.from==='me'&&!blocked?ticksHtml(lm)+' ':'')+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(sub)+'</span>';
   return '<div class="row" onclick="openChat(\''+c.id+'\')">'+avHtml(c.name,c.online,false,false,0,c.photo)
     +'<div class="mid"><div class="name">'+(c.pinned?'📌 ':'')+esc(c.name)+(c.muted?' 🔇':'')+'</div>'
-    +'<div class="sub">'+esc(sub)+'</div></div>'
+    +'<div class="sub">'+subHtml+'</div></div>'
     +'<div class="meta"><div class="time'+(c.unread?' unread':'')+'">'+esc(lm?lm.time:'')+'</div>'
     +(c.unread?'<span class="unreadb">'+c.unread+'</span>':'')+'</div></div>';
 }
 function fbBanner(){
-  if(S.fbState==='connected')return '<div class="note" style="margin:10px 14px 0">☁️ متصل — كل المحادثات والمجموعات والحالات هنا حقيقية بين المسجّلين.</div>';
+  if(S.fbState==='connected')return '';
   if(S.fbState==='connecting')return '<div class="note" style="margin:10px 14px 0">⏳ جارٍ الاتصال…</div>';
   if(S.fbState==='error')return '<div class="note" style="margin:10px 14px 0;background:#fdecea;border-color:#f5c6c0">⚠️ '+esc(S.fbMsg)
     +' <button class="btn ghost" style="min-width:0;margin:6px 0 0;padding:6px 16px;font-size:13.5px" onclick="initFirebase(true)">إعادة المحاولة</button></div>';
@@ -537,10 +670,12 @@ function sortedChats(list){
 }
 function tabChats(){
   var q=view.query.trim();
-  var list=sortedChats(S.chats.filter(function(c){return (view.showArchived||!c.archived)&&(!q||c.name.indexOf(q)>-1);}));
+  var list=sortedChats(S.chats.filter(function(c){return (view.showArchived||!c.archived)&&(!q||c.name.indexOf(q)>-1)&&(view.filter!=='unread'||c.unread>0)&&(view.filter!=='groups'||c.type==='group');}));
   var archN=S.chats.filter(function(c){return c.archived;}).length;
-  return fbBanner()+(archN?'<div class="row" onclick="view.showArchived=!view.showArchived;render()"><div class="av" style="background:#8696a0">🗄️</div><div class="mid"><div class="name">المؤرشفة</div><div class="sub">'+archN+' محادثة • '+(view.showArchived?'اضغط للإخفاء':'اضغط للعرض')+'</div></div></div>':'')+'<div class="searchbar"><input placeholder="🔍 بحث في المحادثات" value="'+esc(view.query)
-    +'" oninput="view.query=this.value;refreshList()"></div>'
+  return fbBanner()+(archN?'<div class="row" onclick="view.showArchived=!view.showArchived;render()"><div class="av" style="background:#8696a0">🗄️</div><div class="mid"><div class="name">المؤرشفة</div><div class="sub">'+archN+' محادثة • '+(view.showArchived?'اضغط للإخفاء':'اضغط للعرض')+'</div></div></div>':'')+'<div class="searchbar"><div class="sbox">'+ic('search')+'<input placeholder="بحث" value="'+esc(view.query)
+    +'" oninput="view.query=this.value;refreshList()"></div></div>'
+    +'<div class="chips">'+[['all','الكل'],['unread','غير مقروءة'],['groups','المجموعات']].map(function(f){
+      return '<button class="chip'+(view.filter===f[0]?' on':'')+'" onclick="view.filter=\''+f[0]+'\';render()">'+f[1]+'</button>';}).join('')+'</div>'
     +'<div class="list" id="chatList">'
     +(list.length?list.map(chatRow).join(''):(q?'<div class="empty">لا توجد محادثات مطابقة لبحثك.</div>':'<div class="empty">💬<br><b>لا توجد محادثات بعد</b><br>اضغط زر المحادثة الجديدة واختر أحد المسجّلين على واصل لبدء أول محادثة حقيقية.</div>'))
     +'</div>';
@@ -569,7 +704,7 @@ function tabStatus(){
     +(mine?esc(mine.text||'📷 صورة')+' • '+esc(mine.time):'اضغط لإضافة حالة تظهر 24 ساعة')+'</div></div></div>';
   var cloud=S.cloudStatuses.filter(function(s){return s.uid!==S.auth.uid&&s.expires>Date.now();});
   if(cloud.length){
-    h+='<div class="sec" style="padding-bottom:0"><h3>حالات المسجّلين ☁️</h3></div>';
+    h+='<div class="sec" style="padding-bottom:0"><h3>التحديثات الأخيرة</h3></div>';
     h+=cloud.map(function(s){
       return '<div class="row" onclick="viewCloudStatus(\''+s.id+'\')">'+avHtml(s.name,false,true,s.seen,0,s.photo)
         +'<div class="mid"><div class="name">'+esc(s.name)+'</div><div class="sub">'+esc(fmtTime(s.ts))+'</div></div></div>';
@@ -649,20 +784,19 @@ function scrChat(){
     msgs=msgs.filter(function(m){return (m.text||'').indexOf(q)>-1;});
   }
   var h='<div class="screen on"><div class="chathead">'
-    +'<button class="iconbtn" onclick="go(\'main\')">➜</button>'+avHtml(c.name,c.online&&!blocked,false,false,0,c.photo)
+    +'<button class="iconbtn" onclick="go(\'main\')">'+ic('back')+'</button>'+avHtml(c.name,c.online&&!blocked,false,false,0,c.photo)
     +'<div style="flex:1;min-width:0" onclick="chatInfo()"><div class="name">'+esc(c.name)+'</div>'
     +'<div class="sub" id="chatSub">'+sub+'</div></div>'
     +(c.type==='dm'&&c.remote&&!blocked
-      ?'<button class="iconbtn" title="مكالمة مرئية" onclick="startCall(true)">🎥</button>'
-       +'<button class="iconbtn" title="مكالمة صوتية" onclick="startCall(false)">📞</button>':'')
-    +'<button class="iconbtn" title="بحث" onclick="toggleChatSearch()">🔍</button>'
-    +'<button class="iconbtn" onclick="chatMenu()">⋮</button></div>';
+      ?'<button class="iconbtn" title="مكالمة مرئية" onclick="startCall(true)">'+ic('video')+'</button>'
+       +'<button class="iconbtn" title="مكالمة صوتية" onclick="startCall(false)">'+ic('calls')+'</button>':'')
+    +'<button class="iconbtn" onclick="chatMenu()">'+ic('dots')+'</button></div>';
   if(view.chatSearch!==null&&view.showSearch){
     h+='<div class="searchbar"><input id="chatSearchIn" placeholder="🔍 بحث داخل المحادثة" value="'
       +esc(view.chatSearch)+'" oninput="view.chatSearch=this.value;render();var i=document.getElementById(\'chatSearchIn\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>';
   }
   h+='<div class="msgs" id="msgs"'+wallpaperStyle()+'><div class="daychip"><span>اليوم</span></div>'
-    +'<div class="syschip"><span>'+(c.type==='group'?'☁️ مجموعة حقيقية بين المسجّلين.':'☁️ محادثة حقيقية — النقل محمي ومشفر.')+'</span></div>';
+    +'<div class="syschip"><span>🔒 الرسائل مشفرة من الطرف إلى الطرف. لا يمكن لأحد خارج هذه المحادثة قراءتها.</span></div>';
   if(view.chatSearch&&!msgs.length)h+='<div class="syschip"><span>لا نتائج عن «'+esc(view.chatSearch)+'»</span></div>';
   h+=msgs.map(function(m){return bubbleHtml(c,m);}).join('');
   h+='<div id="typingSlot">'+(c.typing&&c.type==='dm'?'<div class="typing"><i></i><i></i><i></i></div>':'')+'</div></div>';
@@ -686,12 +820,13 @@ function scrChat(){
       +esc(view.replyTo?view.replyTo.name:'')+'</b>: '+esc(view.replyTo?view.replyTo.text:'')+'</div>'
       +'<button class="iconbtn" onclick="view.replyTo=null;render()">✕</button></div>'
       +'<div class="composer"><div class="box">'
-      +'<button class="iconbtn" style="color:var(--muted)" onclick="togglePicker(\'emoji\')">😊</button>'
-      +'<textarea id="msgIn" rows="1" placeholder="'+(view.recording?'🎤 جارٍ التسجيل… اضغط الإيقاف للإرسال':'رسالة')
+      +'<button class="iconbtn" onclick="togglePicker(\'emoji\')">'+ic('emoji')+'</button>'
+      +'<textarea id="msgIn" rows="1" placeholder="'+(view.recording?'جارٍ التسجيل… اضغط الإيقاف للإرسال':'رسالة')
       +'" onkeydown="msgKey(event)" oninput="onTyping()"></textarea>'
-      +'<button class="iconbtn" style="color:var(--muted)" onclick="togglePicker(\'attach\')">📎</button>'
+      +'<button class="iconbtn" onclick="togglePicker(\'attach\')">'+ic('attach')+'</button>'
+      +'<button class="iconbtn" onclick="pickChatImage()">'+ic('camera')+'</button>'
       +'</div><button class="sendbtn'+(view.recording?' rec':'')+'" id="sendBtn" onclick="sendOrRecord()">'
-      +(view.recording?'⏹':'🎤')+'</button></div></div>';
+      +(view.recording?ic('stop'):ic('mic'))+'</button></div></div>';
   }
   return h+'</div>';
 }
@@ -705,7 +840,7 @@ function insertEmoji(e){
 function updateSendBtn(){
   var inp=document.getElementById('msgIn'),btn=document.getElementById('sendBtn');
   if(!inp||!btn||view.recording)return;
-  btn.textContent=inp.value.trim()?'➤':'🎤';
+  btn.innerHTML=inp.value.trim()?ic('send'):ic('mic');
 }
 function msgKey(e){
   if(e.key==='Enter'&&!e.shiftKey&&S.settings.enterSend){e.preventDefault();sendMsg();}
