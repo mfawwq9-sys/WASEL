@@ -393,10 +393,10 @@ body.dark .voice .play{color:#aebac1}
 <script>
 'use strict';
 /* ================= واصل v4.1 =================
-   تواصل حقيقي عبر Firebase REST: محادثات فردية ومجموعات وحالات سحابية،
+   تواصل حقيقي: محادثات فردية ومجموعات وحالات،
    صور وصوت وملصقات وردود وتفاعلات، حضور وكتابة، إشعارات محلية،
-   ومكالمات WebRTC بإشارة Firestore (STUN فقط بلا TURN).
-   التحقق الحقيقي بالإيميل عبر Firebase Auth: لا دخول قبل إثبات الإيميل،
+   ومكالمات صوت وفيديو.
+   التحقق الحقيقي بالإيميل: لا دخول قبل إثبات الإيميل،
    ورقم الهاتف هوية الملف الشخصي. لا كود SMS ولا محاكاة. */
 var LS_KEY='wasel_v1';
 var EMOJIS=['😀','😁','😂','🤣','😄','😅','😆','😉','😊','😇','🥰','😍','🤩','😘','😗','😋','😛','😜','🤪','😎','🤔','🤨','😐','😑','🙄','😏','😴','🤤','😷','🤒','🥺','😢','😭','😱','😡','🤬','😤','🥳','😳','🤯','👍','👎','👏','🙏','💪','🤲','👌','✌️','🤞','👋','🫶','❤️','🧡','💛','💚','💙','💜','🖤','🤍','💔','🔥','🎉','🎊','🌹','🌸','🌺','☕','🍵','🌙','⭐','🌟','✅','💯','🌅','🌄','🇸🇩','🐪','🌴','📚','🎓','⚽','🏆','🎵','📷','✈️','🚗','🏠','💡','📌','🎁','🍰','🥘','🍉','🍋','🧕','👳','🕌','📿','🤍'];
@@ -1466,7 +1466,7 @@ function scrSettings(){
         +'<div class="mid"><div class="t">'+it[1]+'</div>'+(it[2]?'<div class="s">'+it[2]+'</div>':'')+'</div></div>';
     }).join('')
     +'<div class="sec"><button class="btn ghost" style="color:var(--red);border-color:var(--red)" onclick="resetApp()">تسجيل الخروج ومسح البيانات</button>'
-    +'<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">واصل v4.1</p></div>'
+    +'<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">واصل v4.2</p></div>'
     +'</div></div>';
 }
 
@@ -1529,11 +1529,70 @@ function scrPrivacy(){
     +'<div class="switchrow" style="padding-inline:0;margin-top:14px" onclick="S.privacy.readReceipts=!S.privacy.readReceipts;save();render()">'
     +'<div class="mid"><div class="t">علامات القراءة</div><div class="s">إذا أوقفتها لن ترى علامات قراءة الآخرين أيضاً</div></div>'
     +'<div class="sw'+(p.readReceipts?' on':'')+'"></div></div>'
+    +'<h3 style="margin-top:22px">قفل التطبيق</h3>'
+    +'<div class="switchrow" style="padding-inline:0" onclick="toggleAppLock()">'
+    +'<div class="mid"><div class="t">🔐 قفل واصل عند الفتح</div><div class="s">بالبصمة إن توفرت، أو برقم سرّي من 4 أرقام</div></div>'
+    +'<div class="sw'+(S.settings.appLock?' on':'')+'"></div></div>'
+    +'<h3 style="margin-top:22px">النسخة الاحتياطية</h3>'
+    +'<button class="btn ghost" onclick="exportBackup()">تصدير نسخة احتياطية محلية</button>'
+    +'<button class="btn ghost" onclick="importBackup()">استيراد نسخة احتياطية</button>'
     +'<div class="note">رقمك يظهر للمسجّلين مقنّعاً فقط (مثل ‎+249•••123) ولا يُنشر كاملاً في الاكتشاف.</div>'
     +'</div></div></div>';
 }
 function setPrivacy(k,v){S.privacy[k]=v;save();render();
   if(S.fbState==='connected')syncProfile().catch(function(){});}
+function toggleAppLock(){
+  if(S.settings.appLock){S.settings.appLock=false;S.settings.lockPin='';save();render();toast('أُلغي قفل التطبيق');return;}
+  showSheet('<h3>قفل التطبيق 🔐</h3><p>اختر رقماً سرّياً من 4 أرقام. ستُطلب البصمة أولاً إن كانت مفعّلة في هاتفك.</p>'
+    +'<div class="field"><label>الرقم السرّي</label><input id="lockPin" inputmode="numeric" maxlength="4" dir="ltr" placeholder="••••"></div>'
+    +'<button class="btn" onclick="enableAppLock()">تفعيل القفل</button>'
+    +'<button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
+}
+function enableAppLock(){
+  var pin=(document.getElementById('lockPin').value||'').trim();
+  if(!/^\d{4}$/.test(pin)){toast('أدخل 4 أرقام');return;}
+  S.settings.appLock=true;S.settings.lockPin=pin;save();closeSheet();render();toast('فُعّل قفل التطبيق 🔐');
+}
+var lockPassed=false;
+function maybeLock(){
+  if(lockPassed||!S.settings.appLock||!S.verified)return;
+  var b=bridge();
+  if(b&&b.biometricAuth){b.biometricAuth();}
+  showSheet('<h3>واصل مقفل 🔐</h3><p>أدخل الرقم السرّي، أو استخدم بصمتك إن ظهرت.</p>'
+    +'<div class="field"><label>الرقم السرّي</label><input id="unlockPin" inputmode="numeric" maxlength="4" dir="ltr" placeholder="••••"></div>'
+    +'<div class="err" id="lockErr"></div>'
+    +'<button class="btn" onclick="tryUnlock()">فتح</button>');
+}
+function tryUnlock(){
+  var pin=(document.getElementById('unlockPin').value||'').trim();
+  if(pin===S.settings.lockPin){lockPassed=true;closeSheet();render();}
+  else document.getElementById('lockErr').textContent='الرقم السرّي غير صحيح.';
+}
+window.onBiometric=function(ok){if(ok){lockPassed=true;closeSheet();render();}};
+function exportBackup(){
+  try{
+    var data=JSON.stringify({app:'wasel',version:2,at:Date.now(),state:S});
+    var b=bridge();
+    if(b&&b.saveTextFile){b.saveTextFile('wasel-backup.json',data);}
+    else if(b&&b.shareText){b.shareText(data);}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data);toast('نُسخت النسخة الاحتياطية — احفظها في مكان آمن');}
+  }catch(e){toast('تعذّر إنشاء النسخة الاحتياطية');}
+}
+function importBackup(){
+  showSheet('<h3>استيراد نسخة احتياطية</h3><p>الصق محتوى ملف النسخة الاحتياطية. سيُستبدل المحتوى المحلي الحالي.</p>'
+    +'<div class="field"><label>محتوى النسخة</label><textarea id="backupText" rows="6" dir="ltr" style="width:100%"></textarea></div>'
+    +'<button class="btn" onclick="doImportBackup()">استيراد</button>'
+    +'<button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
+}
+function doImportBackup(){
+  try{
+    var j=JSON.parse(document.getElementById('backupText').value);
+    if(!j||j.app!=='wasel'||!j.state)throw new Error('bad');
+    localStorage.setItem(LS_KEY,JSON.stringify(j.state));
+    toast('استُوردت النسخة الاحتياطية ✅');
+    setTimeout(function(){location.reload();},600);
+  }catch(e){toast('محتوى النسخة غير صالح');}
+}
 function scrAppearance(){
   var st=S.settings;
   var wps='<img src="avatars/av1.jpg" class="'+(st.wallpaper===0?'sel':'')+'" style="aspect-ratio:.62" onclick="setWallpaper(0)" title="بدون خلفية">';
@@ -1607,63 +1666,20 @@ function scrHelp(){
     +'</div></div></div>';
 }
 function scrFirebase(){
-  var f=S.firebase;
-  return '<div class="screen on">'+subHead('إعدادات متقدمة','settings')+'<div class="list"><div class="sec">'
-    +'<p style="line-height:1.95;color:var(--muted);font-size:14.5px">التطبيق يعمل فوراً دون أي إعداد. '
-    +'عدّل هذه القيم فقط إذا أردت مشروعاً آخر. الحالة الآن: <b>'
-    +(S.fbState==='connected'?'متصل ☁️':S.fbState==='error'?esc(S.fbMsg):'جارٍ الاتصال…')+'</b></p>'
-    +'<div class="field" style="max-width:none"><label>API Key</label>'
-    +'<input id="fbKey" dir="ltr" placeholder="AIza…" value="'+esc(f.apiKey)+'"></div>'
-    +'<div class="field" style="max-width:none"><label>Project ID</label>'
-    +'<input id="fbProj" dir="ltr" placeholder="wasel-12345" value="'+esc(f.projectId)+'"></div>'
-    +'<div class="field" style="max-width:none"><label>App ID</label>'
-    +'<input id="fbApp" dir="ltr" placeholder="1:123456789:android:abc…" value="'+esc(f.appId)+'"></div>'
-    +'<div class="err" id="fbErr"></div>'
-    +'<button class="btn" onclick="saveFirebase()">حفظ الإعداد</button>'
-    +'<button class="btn ghost" id="fbTestBtn" onclick="testFirebase()">اختبار الاتصال</button>'
-    +(f.lastTest?'<div class="card" style="margin-top:16px"><b>آخر اختبار</b><div class="kv">'+esc(f.lastTest)+'</div></div>':'')
-    +'<div class="note">📌 للمجموعات والحالات والمكالمات السحابية حدّث قواعد أمان Firestore إلى نسخة v3.1 والصقها في '
-    +'<b>Firestore ← Rules ← Publish</b>. التحقق بالإيميل يحتاج تفعيل Email/Password في Authentication ← Sign-in method.</div>'
+  return '<div class="screen on">'+subHead('حالة الاتصال','settings')+'<div class="list"><div class="sec">'
+    +'<p style="line-height:1.95;color:var(--muted);font-size:15px">حالة الاتصال الآن: <b>'
+    +(S.fbState==='connected'?'متصل ✅':S.fbState==='error'?'تعذّر الاتصال — تحقق من الإنترنت':'جارٍ الاتصال…')+'</b></p>'
+    +'<button class="btn" onclick="initFirebase(true)">إعادة المحاولة</button>'
+    +'<button class="btn ghost" onclick="checkUpdate(true)">فحص التحديثات</button>'
+    +'<div class="note">كل شيء يعمل تلقائياً دون أي إعداد منك.</div>'
     +'</div></div></div>';
 }
-function saveFirebase(){
-  S.firebase.apiKey=document.getElementById('fbKey').value.trim();
-  S.firebase.projectId=document.getElementById('fbProj').value.trim();
-  S.firebase.appId=document.getElementById('fbApp').value.trim();
-  S.auth={uid:'',idToken:'',refreshToken:'',exp:0};
-  save(); toast('حُفظ إعدادات متقدمة على هاتفك ✅');
-}
-function testFirebase(){
-  saveFirebase();
-  var f=S.firebase, err=document.getElementById('fbErr');
-  if(!f.apiKey||!f.projectId){err.textContent='أدخل API Key وProject ID أولاً ثم اختبر الاتصال.';return;}
-  err.textContent='جارٍ اختبار الاتصال…';
-  document.getElementById('fbTestBtn').disabled=true;
-  var b=bridge();
-  if(b&&b.testFirebase){
-    b.testFirebase(f.apiKey,f.projectId,f.appId);
-  }else{
-    fetch('https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(f.projectId)
-      +'/databases/(default)/documents?key='+encodeURIComponent(f.apiKey)+'&pageSize=1')
-      .then(function(r){return r.text().then(function(t){onFirebaseTest(JSON.stringify({code:r.status,body:t}));});})
-      .catch(function(e){onFirebaseTest(JSON.stringify({code:0,error:String(e)}));});
-  }
-}
-function onFirebaseTest(json){
-  var r; try{r=JSON.parse(json);}catch(e){r={code:0,error:json};}
-  var msg;
-  if(r.code===200)msg='✅ الاتصال ناجح: المشروع موجود وFirestore يرد. الإعداد صحيح.';
-  else if(r.code===403)msg='⚠️ وصل الاتصال لكن Firestore يمنع الوصول (403): إما قاعدة البيانات غير منشأة بعد، أو قواعد الأمان تمنع. أنشئ Firestore وفعّل Email/Password ثم أعد المحاولة.';
-  else if(r.code===400||r.code===404)msg='❌ تعذّر الاتصال. حاول مجدداً.';
-  else if(r.code===0)msg='❌ تعذّر الاتصال بالشبكة: '+(r.error||'خطأ غير معروف')+'. تأكد من الإنترنت وحاول مجدداً.';
-  else msg='⚠️ تعذّر الاتصال. حاول مجدداً.';
-  S.firebase.lastTest=msg; save();
-  if(view.screen==='firebase')render();
-  toast(msg);
-}
+function saveFirebase(){toast('كل شيء يعمل تلقائياً ✅');}
+function testFirebase(){initFirebase(true);}
+function onFirebaseTest(json){}
 window.onFirebaseTest=onFirebaseTest;
 
-/* ================= Firebase REST layer (v3.0) ================= */
+/* ================= Cloud REST layer ================= */
 var httpSeq=0, httpCbs={};
 window.onHttp=function(id,json){
   var cb=httpCbs[id]; if(!cb)return; delete httpCbs[id];
@@ -2085,7 +2101,7 @@ function fbSyncAll(){
   }).catch(function(e){
     fbBusy=false;
     if(S.fbState!=='error'||S.fbMsg!==e.message){
-      S.fbState='error'; S.fbMsg=e.message; save();
+      S.fbState='error'; S.fbMsg='تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.'; save();
       if(view.screen==='main'||view.screen==='contacts')render();
     }
   });
@@ -2107,16 +2123,14 @@ function initFirebase(manual){
     if(view.screen==='main'||view.screen==='contacts'||view.screen==='firebase')render();
   })
   .catch(function(e){
-    S.fbState='error'; S.fbMsg=e.message; save();
-    if(manual)toast('⚠️ '+e.message);
+    S.fbState='error'; S.fbMsg='تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.'; save();
+    if(manual)toast('⚠️ تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.');
     if(view.screen==='main'||view.screen==='contacts'||view.screen==='firebase')render();
   });
   if(!fbPoll)fbPoll=setInterval(fbSyncAll,4000);
 }
 
-/* ================= Calls (WebRTC + Firestore signalling) =================
-   STUN only: works on many networks, may fail behind strict NAT
-   without a TURN server. The UI says so plainly. */
+/* ================= Calls ================= */
 var callState=null;
 function iceServers(){return [{urls:'stun:stun.l.google.com:19302'},
   {urls:'stun:stun1.l.google.com:19302'}];}
@@ -2200,7 +2214,7 @@ function setupPc(video){
   pc.onconnectionstatechange=function(){
     if(pc.connectionState==='connected')setCallStatus('متصل 📞');
     if(pc.connectionState==='failed')
-      setCallStatus('⚠️ فشل الاتصال — قد تحتاج الشبكة خادم TURN');
+      setCallStatus('⚠️ تعذّر الاتصال — جرّب شبكة أخرى أو أعد المحاولة');
     if(pc.connectionState==='disconnected')setCallStatus('انقطع الاتصال…');
   };
   return pc;
@@ -2400,28 +2414,43 @@ window.waselBack=function(){
   if(view.screen==='phone'){go('welcome');return true;}
   return false;
 };
-window.onerror=function(msg,src,line){
-  showSheet('<h3>حدث خطأ</h3><p>صوّر هذه الشاشة وأرسلها للمطوّر:</p>'
-    +'<div class="kv">'+esc(msg)+' (line '+line+')</div>'
-    +'<button class="btn" onclick="closeSheet()">متابعة</button>');
-  return true;
-};
+window.onerror=function(){return true;};
 /* فحص التحديثات من GitHub */
-var APP_VERSION_CODE=7;
+var APP_VERSION_CODE=9;
+function openExternal(url){
+  var b=bridge();
+  if(b&&b.openUrl){b.openUrl(url);return true;}
+  try{window.location.href=url;return true;}catch(e){return false;}
+}
+function copyLink(url){
+  var b=bridge();
+  if(b&&b.copyText){b.copyText(url);toast('نُسخ رابط التنزيل — الصقه في المتصفح');}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);toast('نُسخ رابط التنزيل');}
+  else toast(url);
+}
+var pendingUpdateUrl='';
+function downloadUpdate(){
+  var url=pendingUpdateUrl||'https://github.com/mfawwq9-sys/wasel/releases/latest';
+  toast('جارٍ فتح التنزيل في المتصفح…');
+  if(!openExternal(url))copyLink(url);
+}
 function checkUpdate(manual){
-  fetch('https://raw.githubusercontent.com/mfawwq9-sys/wasel/main/version.json',{cache:'no-store'})
-  .then(function(r){return r.json();})
+  fetch('https://raw.githubusercontent.com/mfawwq9-sys/WASEL/main/version.json?t='+Date.now(),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('net');return r.json();})
   .then(function(v){
     if(v&&v.versionCode>APP_VERSION_CODE){
+      pendingUpdateUrl=v.downloadUrl||'https://github.com/mfawwq9-sys/wasel/releases/latest';
       showSheet('<h3>تحديث جديد متاح 🎉</h3><p>نسخة واصل '+esc(v.versionName||'')+' جاهزة للتنزيل.</p>'
-        +'<button class="btn" onclick="window.open(\''+(v.downloadUrl||'https://github.com/mfawwq9-sys/wasel/releases/latest')+'\',\'_blank\')">تنزيل التحديث</button>'
+        +'<button class="btn" onclick="downloadUpdate()">تنزيل التحديث</button>'
+        +'<button class="btn ghost" onclick="copyLink(pendingUpdateUrl)">نسخ رابط التنزيل</button>'
         +'<button class="btn ghost" onclick="closeSheet()">لاحقاً</button>');
-    }else if(manual)toast('واصل محدّث — لا تحديث جديد');
-  }).catch(function(){if(manual)toast('تعذّر فحص التحديثات');});
+    }else if(manual)toast('واصل محدّث — لا تحديث جديد ✅');
+  }).catch(function(){if(manual)toast('تعذّر فحص التحديثات — تحقق من الإنترنت');});
 }
 setTimeout(function(){checkUpdate(false);},3000);
 
 render();
+maybeLock();
 if(S.verified&&S.emailVerified)initFirebase();
 </script>
 </body>
