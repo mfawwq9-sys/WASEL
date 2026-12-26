@@ -1,0 +1,367 @@
+rules_version = '2';
+
+// واصل v3.1 — قواعد أمان Firestore (إصلاحات مراجعة روبي)
+// الصقها في: Firebase Console ← Firestore Database ← Rules ← Publish
+// 1) المجموعات: لا دخول ذاتي، owner ثابت، تعديل الأعضاء للمالك فقط،
+//    والعضو يغادر بنفسه فقط (مع نقل الملكية إن غادر المالك).
+// 2) الحالات: قراءة داخل 24 ساعة فقط، والتعديل لصاحبها فقط.
+// 3) users العامة للاكتشاف فقط (اسم/صورة/نبذة/رقم مقنّع)؛ الرقم الكامل
+//    وphoneHash وقائمة الحظر وآخر ظهور في users/{uid}/private/profile
+//    يقرأها صاحبها فقط، والحضور/الكتابة داخل المحادثة بين الطرفين فقط.
+// 4) الرسائل: الحذف للمرسل فقط، والتفاعل يغيّر مفتاح صاحبه فقط،
+//    وعلامات القراءة لا تغيّر النص/الوسائط.
+// حدود لاحقة: حدود معدل الإرسال (تحتاج Functions) وقواعد Storage.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function authed() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function freshTs(ts) {
+      return ts is timestamp
+        && ts > request.time - duration.value(30, 'd')
+        && ts < request.time + duration.value(1, 'h');
+    }
+    function recentTs(ts) {
+      return ts is timestamp
+        && ts > request.time - duration.value(2, 'h')
+        && ts < request.time + duration.value(5, 'm');
+    }
+
+    // ---------- المستخدمون: عام للاكتشاف فقط ----------
+    match /users/{userId} {
+      allow read: if authed();
+      allow create, update: if authed() && uid() == userId
+        && request.resource.data.keys().hasOnly(
+             ['name','about','photo','phoneMasked','updatedAt'])
+        && request.resource.data.keys().hasAll(
+             ['name','about','photo','phoneMasked','updatedAt'])
+        && str(request.resource.data.name, 60)
+        && request.resource.data.name.size() >= 1
+        && str(request.resource.data.about, 160)
+        && str(request.resource.data.photo, 400000)
+        // الرقم المنشور مقنّع حتماً (يحتوي •••)، لا رقم كامل في العام
+        && str(request.resource.data.phoneMasked, 20)
+        && request.resource.data.phoneMasked.matches('.*•••.*')
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+      // ---------- خاص: صاحب الحساب فقط ----------
+      match /private/{docId} {
+        allow read: if authed() && uid() == userId;
+        allow create, update: if authed() && uid() == userId
+          && docId == 'profile'
+          && request.resource.data.keys().hasOnly([
+               'phone','phoneHash','blocked','privacyLastSeen','privacyPhoto',
+               'privacyAbout','readReceipts','lastSeen','updatedAt'])
+          && str(request.resource.data.phone, 20)
+          && str(request.resource.data.phoneHash, 128)
+          && request.resource.data.blocked is list
+          && request.resource.data.blocked.size() <= 200
+          && request.resource.data.privacyLastSeen in ['all','contacts','none']
+          && request.resource.data.privacyPhoto in ['all','contacts','none']
+          && request.resource.data.privacyAbout in ['all','contacts','none']
+          && request.resource.data.readReceipts is bool
+          && request.resource.data.lastSeen is timestamp
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if false;
+      }
+    }
+
+    // حظر من المستند الخاص دون كشف القائمة لأي عميل
+    function blockedBy(ownerUid, who) {
+      return exists(/databases/$(database)/documents/users/$(ownerUid)/private/profile)
+        && who in get(/databases/$(database)/documents/users/$(ownerUid)/private/profile)
+                    .data.get('blocked', []);
+    }
+
+    // ---------- الرسائل ----------
+    function validMessage(d) {
+      return d.keys().hasOnly([
+          'sender','senderName','type','text','media','dur','ts','readBy',
+          'replyId','replyName','replyText','reactions','deleted','forwarded'])
+        && d.keys().hasAll([
+          'sender','senderName','type','text','media','dur','ts','readBy',
+          'replyId','replyName','replyText','reactions','deleted','forwarded'])
+        && d.sender == uid()
+        && str(d.senderName, 60)
+        && d.type in ['text','image','voice','sticker','call']
+        && str(d.text, 4000)
+        && (d.type != 'text' || d.text.size() >= 1)
+        && str(d.media, 700000)
+        && (d.type == 'text' || d.type == 'call' || d.media.size() >= 1)
+        && d.dur is int && d.dur >= 0 && d.dur <= 3600
+        && recentTs(d.ts)
+        && d.readBy == [uid()]
+        && str(d.replyId, 128) && str(d.replyName, 60) && str(d.replyText, 200)
+        && d.reactions is map && d.reactions.size() == 0
+        && d.deleted == false
+        && d.forwarded is bool;
+    }
+    // تحديث الرسالة: ثلاث حالات فقط، ولا تغيير للنص/الوسائط إلا حذف المرسل
+    function messageUpdateOk() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let base = request.resource.data.sender == resource.data.sender
+        && request.resource.data.ts == resource.data.ts
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.senderName == resource.data.senderName
+        && request.resource.data.dur == resource.data.dur
+        && request.resource.data.replyId == resource.data.replyId
+        && request.resource.data.replyName == resource.data.replyName
+        && request.resource.data.replyText == resource.data.replyText
+        && request.resource.data.forwarded == resource.data.forwarded;
+      // أ) علامات قراءة: إضافة القارئ نفسه فقط، بلا حذف قرّاء سابقين
+      let readOnly = changed.hasOnly(['readBy'])
+        && request.resource.data.readBy is list
+        && request.resource.data.readBy.size() <= 500
+        && request.resource.data.readBy.hasAll(resource.data.readBy)
+        && uid() in request.resource.data.readBy;
+      // ب) تفاعل: مفتاح المتفاعل نفسه فقط داخل خريطة التفاعلات
+      let reactOnly = changed.hasOnly(['reactions'])
+        && request.resource.data.reactions is map
+        && request.resource.data.reactions.size() <= 500
+        && request.resource.data.reactions.diff(resource.data.reactions)
+             .affectedKeys().hasOnly([uid()]);
+      // ج) حذف لدى الجميع: المرسل فقط، ويمسح النص/الوسائط
+      let deleteBySender = changed.hasOnly(['deleted','text','media'])
+        && resource.data.sender == uid()
+        && resource.data.deleted == false
+        && request.resource.data.deleted == true
+        && request.resource.data.text == ''
+        && request.resource.data.media == '';
+      return base && (readOnly || reactOnly || deleteBySender);
+    }
+
+    // حضور/كتابة: داخل المحادثة، للطرفين فقط، وكلٌّ يكتب مستنده
+    function validPresence(d) {
+      return d.keys().hasOnly(['lastSeen','typingAt'])
+        && d.lastSeen is timestamp
+        && d.lastSeen < request.time + duration.value(5, 'm')
+        && d.lastSeen > request.time - duration.value(1, 'd')
+        && (!('typingAt' in d) || (d.typingAt is timestamp
+             && d.typingAt < request.time + duration.value(5, 'm')
+             && d.typingAt > request.time - duration.value(1, 'd')));
+    }
+
+    // ---------- المحادثات الفردية ----------
+    match /chats/{chatId} {
+      function parts() { return resource.data.participants; }
+      function otherOf(p) { return p[0] == uid() ? p[1] : p[0]; }
+      allow read: if authed() && uid() in parts();
+      allow create: if authed()
+        && request.resource.data.keys().hasOnly(
+             ['participants','lastMessage','lastSender','lastTime','updatedAt'])
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && uid() in request.resource.data.participants
+        && request.resource.data.participants[0]
+             != request.resource.data.participants[1]
+        && !blockedBy(otherOf(request.resource.data.participants), uid())
+        && !blockedBy(uid(), otherOf(request.resource.data.participants))
+        && request.resource.data.lastSender == uid()
+        && str(request.resource.data.lastMessage, 200)
+        && request.resource.data.lastTime is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if authed() && uid() in parts()
+        && request.resource.data.participants == parts()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['lastMessage','lastSender','lastTime','updatedAt'])
+        && request.resource.data.lastSender == uid()
+        && str(request.resource.data.lastMessage, 200)
+        && request.resource.data.lastTime is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function participants() {
+          return get(/databases/$(database)/documents/chats/$(chatId))
+                   .data.participants;
+        }
+        allow read: if authed() && uid() in participants();
+        allow create: if authed() && uid() in participants()
+          && validMessage(request.resource.data)
+          && !blockedBy(otherOf(participants()), uid())
+          && !blockedBy(uid(), otherOf(participants()));
+        allow update: if authed() && uid() in participants()
+          && messageUpdateOk();
+        allow delete: if false;
+      }
+      match /presence/{presenceUid} {
+        function participants() {
+          return get(/databases/$(database)/documents/chats/$(chatId))
+                   .data.participants;
+        }
+        allow read: if authed() && uid() in participants();
+        allow create, update: if authed() && presenceUid == uid()
+          && uid() in participants()
+          && validPresence(request.resource.data);
+        allow delete: if false;
+      }
+    }
+
+    // ---------- المجموعات ----------
+    match /groups/{groupId} {
+      allow read: if authed() && uid() in resource.data.members;
+      allow create: if authed()
+        && request.resource.data.keys().hasOnly([
+             'name','owner','members','memberNames','createdAt',
+             'lastMessage','lastSender','lastTime','updatedAt'])
+        && uid() == request.resource.data.owner
+        && request.resource.data.members is list
+        && uid() in request.resource.data.members
+        && request.resource.data.members.size() >= 2
+        && request.resource.data.members.size() <= 256
+        && request.resource.data.memberNames is list
+        && request.resource.data.memberNames.size()
+             == request.resource.data.members.size()
+        && str(request.resource.data.name, 80)
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.lastSender == uid()
+        && str(request.resource.data.lastMessage, 200)
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.lastTime is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      // التحديث: المالك يدير، أو العضو يحدّث معاينة آخر رسالة، أو يغادر بنفسه.
+      // الخارجي لا يضيف نفسه أبداً: كل الحالات تشترط عضوية سابقة.
+      allow update: if authed() && uid() in resource.data.members
+        && request.resource.data.keys().hasOnly([
+             'name','owner','members','memberNames','createdAt',
+             'lastMessage','lastSender','lastTime','updatedAt'])
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.members is list
+        && request.resource.data.members.size() >= 1
+        && request.resource.data.members.size() <= 256
+        && request.resource.data.memberNames is list
+        && request.resource.data.memberNames.size()
+             == request.resource.data.members.size()
+        && str(request.resource.data.name, 80)
+        && request.resource.data.name.size() >= 1
+        && str(request.resource.data.lastMessage, 200)
+        && request.resource.data.updatedAt is timestamp
+        && (
+          // أ) المالك: يدير الاسم/الأعضاء، وowner لا يتغير بيده
+          (uid() == resource.data.owner
+            && request.resource.data.owner == resource.data.owner
+            && request.resource.data.owner in request.resource.data.members)
+          // ب) عضو: معاينة آخر رسالة فقط
+          || (request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['lastMessage','lastSender','lastTime','updatedAt'])
+              && request.resource.data.lastSender == uid())
+          // ج) مغادرة ذاتية: إزالة النفس فقط، ونقل الملكية إن كان المالك
+          || (!(uid() in request.resource.data.members)
+              && request.resource.data.members.size()
+                   == resource.data.members.size() - 1
+              && resource.data.members.hasAll(request.resource.data.members)
+              && request.resource.data.name == resource.data.name
+              && request.resource.data.lastMessage == resource.data.lastMessage
+              && ((uid() != resource.data.owner
+                    && request.resource.data.owner == resource.data.owner)
+                  || (uid() == resource.data.owner
+                    && request.resource.data.owner
+                         in request.resource.data.members)))
+        );
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function members() {
+          return get(/databases/$(database)/documents/groups/$(groupId))
+                   .data.members;
+        }
+        allow read: if authed() && uid() in members();
+        allow create: if authed() && uid() in members()
+          && validMessage(request.resource.data);
+        allow update: if authed() && uid() in members() && messageUpdateOk();
+        allow delete: if false;
+      }
+      match /presence/{presenceUid} {
+        function members() {
+          return get(/databases/$(database)/documents/groups/$(groupId))
+                   .data.members;
+        }
+        allow read: if authed() && uid() in members();
+        allow create, update: if authed() && presenceUid == uid()
+          && uid() in members()
+          && validPresence(request.resource.data);
+        allow delete: if false;
+      }
+    }
+
+    // ---------- الحالات: 24 ساعة، لصاحبها فقط ----------
+    match /statuses/{statusId} {
+      function validStatus(d) {
+        return d.keys().hasOnly(
+             ['uid','name','photo','text','bg','media','ts','expires'])
+          && d.uid == uid()
+          && str(d.name, 60)
+          && str(d.photo, 400000)
+          && str(d.text, 500)
+          && str(d.bg, 100)
+          && str(d.media, 700000)
+          && recentTs(d.ts)
+          && d.expires is timestamp
+          && d.expires > request.time
+          && d.expires <= d.ts + duration.value(24, 'h')
+          && d.expires > d.ts + duration.value(23, 'h');
+      }
+      // لا قراءة بعد الانتهاء، حتى لصاحبها
+      allow read: if authed()
+        && resource.data.expires is timestamp
+        && resource.data.expires > request.time
+        && resource.data.ts > request.time - duration.value(24, 'h');
+      allow create: if authed() && validStatus(request.resource.data);
+      allow update: if authed()
+        && resource.data.uid == uid()
+        && validStatus(request.resource.data);
+      allow delete: if authed() && resource.data.uid == uid();
+    }
+
+    // ---------- المكالمات: إشارة WebRTC بين الطرفين فقط ----------
+    match /calls/{callId} {
+      allow read: if authed()
+        && (uid() == resource.data.caller || uid() == resource.data.callee);
+      allow create: if authed()
+        && request.resource.data.keys().hasOnly([
+             'caller','callerName','callee','video','status',
+             'offer','answer','createdAt','updatedAt'])
+        && uid() == request.resource.data.caller
+        && request.resource.data.callee is string
+        && request.resource.data.callee != uid()
+        && str(request.resource.data.callerName, 60)
+        && request.resource.data.video is bool
+        && request.resource.data.status == 'ringing'
+        && str(request.resource.data.offer, 100000)
+        && request.resource.data.offer.size() >= 1
+        && request.resource.data.answer == ''
+        && recentTs(request.resource.data.createdAt)
+        && request.resource.data.updatedAt is timestamp
+        && !blockedBy(request.resource.data.callee, uid());
+      allow update: if authed()
+        && (uid() == resource.data.caller || uid() == resource.data.callee)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['answer','status','updatedAt'])
+        && request.resource.data.caller == resource.data.caller
+        && request.resource.data.callee == resource.data.callee
+        && request.resource.data.offer == resource.data.offer
+        && request.resource.data.status in
+             ['ringing','accepted','rejected','ended','missed']
+        && str(request.resource.data.answer, 100000)
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+      match /candidates/{candidateId} {
+        function callData() {
+          return get(/databases/$(database)/documents/calls/$(callId)).data;
+        }
+        allow read: if authed()
+          && (uid() == callData().caller || uid() == callData().callee);
+        allow create: if authed()
+          && request.resource.data.keys().hasOnly(['from','candidate','ts'])
+          && request.resource.data.from == uid()
+          && (uid() == callData().caller || uid() == callData().callee)
+          && str(request.resource.data.candidate, 5000)
+          && request.resource.data.ts is timestamp;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
